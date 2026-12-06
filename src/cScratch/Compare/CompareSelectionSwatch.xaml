@@ -1,0 +1,55 @@
+<UserControl
+    x:Class="cScratch.Compare.CompareSelectionSwatch"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Loaded="OnLoaded">
+
+    <UserControl.Resources>
+        <x:Double x:Key="CompareSwatchSize">12</x:Double>
+        <Thickness x:Key="CompareSwatchBorderThickness">1</Thickness>
+    </UserControl.Resources>
+
+    <!-- One state per mark colour, because ThemeResource keys cannot be computed from the colour index. -->
+    <Border
+        x:Name="Swatch"
+        Width="{StaticResource CompareSwatchSize}"
+        Height="{StaticResource CompareSwatchSize}"
+        BorderBrush="{ThemeResource ControlStrokeColorDefaultBrush}"
+        BorderThickness="{StaticResource CompareSwatchBorderThickness}"
+        CornerRadius="{ThemeResource ControlCornerRadius}">
+        <VisualStateManager.VisualStateGroups>
+            <VisualStateGroup x:Name="MarkStates">
+                <VisualState x:Name="Mark0">
+                    <VisualState.Setters>
+                        <Setter Target="Swatch.Background" Value="{ThemeResource ScratchMark0Brush}" />
+                    </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Mark1">
+                    <VisualState.Setters>
+                        <Setter Target="Swatch.Background" Value="{ThemeResource ScratchMark1Brush}" />
+                    </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Mark2">
+                    <VisualState.Setters>
+                        <Setter Target="Swatch.Background" Value="{ThemeResource ScratchMark2Brush}" />
+                    </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Mark3">
+                    <VisualState.Setters>
+                        <Setter Target="Swatch.Background" Value="{ThemeResource ScratchMark3Brush}" />
+                    </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Mark4">
+                    <VisualState.Setters>
+                        <Setter Target="Swatch.Background" Value="{ThemeResource ScratchMark4Brush}" />
+                    </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Mark5">
+                    <VisualState.Setters>
+                        <Setter Target="Swatch.Background" Value="{ThemeResource ScratchMark5Brush}" />
+                    </VisualState.Setters>
+                </VisualState>
+            </VisualStateGroup>
+        </VisualStateManager.VisualStateGroups>
+    </Border>
+</UserControl>

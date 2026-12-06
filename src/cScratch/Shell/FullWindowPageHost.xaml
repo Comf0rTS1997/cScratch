@@ -1,0 +1,110 @@
+<UserControl
+    x:Class="cScratch.Shell.FullWindowPageHost"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    KeyboardAcceleratorPlacementMode="Hidden"
+    Visibility="Collapsed">
+
+    <UserControl.Resources>
+        <!-- Typed locally, because the stock animation duration keys are stored as strings. -->
+        <Duration x:Key="PageEnterDuration">0:0:0.25</Duration>
+        <Duration x:Key="PageExitDuration">0:0:0.15</Duration>
+
+        <!-- Opening decelerates into place and closing accelerates away, as Fluent motion does. -->
+        <Storyboard x:Key="OpenStoryboard">
+            <DoubleAnimation
+                Storyboard.TargetName="PageTranslate"
+                Storyboard.TargetProperty="Y"
+                From="{StaticResource ScratchPageSlideDistance}"
+                To="0"
+                Duration="{StaticResource PageEnterDuration}">
+                <DoubleAnimation.EasingFunction>
+                    <QuinticEase EasingMode="EaseOut" />
+                </DoubleAnimation.EasingFunction>
+            </DoubleAnimation>
+            <DoubleAnimation
+                Storyboard.TargetName="PageRoot"
+                Storyboard.TargetProperty="Opacity"
+                From="0"
+                To="1"
+                Duration="{StaticResource PageEnterDuration}">
+                <DoubleAnimation.EasingFunction>
+                    <QuinticEase EasingMode="EaseOut" />
+                </DoubleAnimation.EasingFunction>
+            </DoubleAnimation>
+        </Storyboard>
+
+        <Storyboard x:Key="CloseStoryboard">
+            <DoubleAnimation
+                Storyboard.TargetName="PageTranslate"
+                Storyboard.TargetProperty="Y"
+                From="0"
+                To="{StaticResource ScratchPageSlideDistance}"
+                Duration="{StaticResource PageExitDuration}">
+                <DoubleAnimation.EasingFunction>
+                    <QuinticEase EasingMode="EaseIn" />
+                </DoubleAnimation.EasingFunction>
+            </DoubleAnimation>
+            <DoubleAnimation
+                Storyboard.TargetName="PageRoot"
+                Storyboard.TargetProperty="Opacity"
+                From="1"
+                To="0"
+                Duration="{StaticResource PageExitDuration}">
+                <DoubleAnimation.EasingFunction>
+                    <QuinticEase EasingMode="EaseIn" />
+                </DoubleAnimation.EasingFunction>
+            </DoubleAnimation>
+        </Storyboard>
+    </UserControl.Resources>
+
+    <UserControl.KeyboardAccelerators>
+        <KeyboardAccelerator Key="Escape" Invoked="OnCloseAcceleratorInvoked" />
+        <KeyboardAccelerator
+            Key="Left"
+            Invoked="OnCloseAcceleratorInvoked"
+            Modifiers="Menu" />
+    </UserControl.KeyboardAccelerators>
+
+    <Grid
+        x:Name="PageRoot"
+        Background="{ThemeResource ApplicationPageBackgroundThemeBrush}"
+        PointerPressed="OnPointerPressed">
+        <Grid.RenderTransform>
+            <TranslateTransform x:Name="PageTranslate" />
+        </Grid.RenderTransform>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Grid Padding="{StaticResource ScratchPageHeaderPadding}" ColumnSpacing="{StaticResource ScratchPageHeaderSpacing}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <Button
+                x:Name="BackButton"
+                AutomationProperties.Name="Back"
+                Command="{x:Bind CloseCommand}"
+                Style="{StaticResource NavigationBackButtonNormalStyle}"
+                ToolTipService.ToolTip="Back" />
+            <TextBlock
+                x:Name="PageTitle"
+                Grid.Column="1"
+                VerticalAlignment="Center"
+                Style="{StaticResource TitleTextBlockStyle}"
+                TextTrimming="CharacterEllipsis" />
+        </Grid>
+
+        <ScrollViewer
+            x:Name="PageScroller"
+            Grid.Row="1"
+            HorizontalScrollBarVisibility="Disabled"
+            HorizontalScrollMode="Disabled"
+            VerticalScrollBarVisibility="Auto">
+            <ContentPresenter x:Name="PageHost" Padding="{StaticResource ScratchPageContentPadding}" />
+        </ScrollViewer>
+    </Grid>
+</UserControl>

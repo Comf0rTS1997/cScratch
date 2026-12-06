@@ -1,0 +1,308 @@
+<UserControl
+    x:Class="cScratch.Compare.CompareView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:compare="using:cScratch.Compare"
+    xmlns:diff="using:cScratch.Core.Diff"
+    Loaded="OnLoaded"
+    Unloaded="OnUnloaded">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="ms-appx:///Compare/CompareResources.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <compare:CompareLineScroll x:Key="CompareLineScroll" />
+
+            <DataTemplate x:Key="CompareSelectionTemplate" x:DataType="compare:CompareSelectionOption">
+                <Grid AutomationProperties.Name="{x:Bind AccessibleName, Mode=OneWay}" ColumnSpacing="{StaticResource CompareSelectionItemSpacing}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <compare:CompareSelectionSwatch VerticalAlignment="Center" ColorIndex="{x:Bind ColorIndex, Mode=OneWay}" />
+                    <TextBlock
+                        Grid.Column="1"
+                        VerticalAlignment="Center"
+                        Text="{x:Bind Title}" />
+                    <TextBlock
+                        Grid.Column="2"
+                        VerticalAlignment="Center"
+                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                        MaxLines="1"
+                        Text="{x:Bind Preview, Mode=OneWay}"
+                        TextTrimming="CharacterEllipsis"
+                        TextWrapping="NoWrap" />
+                </Grid>
+            </DataTemplate>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- The statistics and the buttons share one strip, because a workbench page has no title bar to carry them. -->
+        <Grid Padding="{StaticResource CompareToolbarPadding}" ColumnSpacing="{StaticResource CompareToolbarSpacing}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <TextBlock
+                VerticalAlignment="Center"
+                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                Style="{StaticResource CaptionTextBlockStyle}"
+                Text="{x:Bind ViewModel.StatisticsText, Mode=OneWay}"
+                TextTrimming="CharacterEllipsis" />
+
+            <StackPanel
+                Grid.Column="1"
+                VerticalAlignment="Center"
+                Orientation="Horizontal"
+                Spacing="{StaticResource CompareToolbarButtonSpacing}">
+                <Button
+                    AutomationProperties.Name="Previous change"
+                    Command="{x:Bind ViewModel.GoToPreviousChangeCommand}"
+                    KeyboardAcceleratorPlacementMode="Hidden"
+                    ToolTipService.ToolTip="Previous change (Shift+F7)">
+                    <Button.KeyboardAccelerators>
+                        <KeyboardAccelerator Key="F7" Modifiers="Shift" />
+                        <KeyboardAccelerator Key="Up" Modifiers="Menu" />
+                    </Button.KeyboardAccelerators>
+                    <FontIcon Glyph="&#xE70E;" Style="{StaticResource CompareToolbarIconStyle}" />
+                </Button>
+                <Button
+                    AutomationProperties.Name="Next change"
+                    Command="{x:Bind ViewModel.GoToNextChangeCommand}"
+                    KeyboardAcceleratorPlacementMode="Hidden"
+                    ToolTipService.ToolTip="Next change (F7)">
+                    <Button.KeyboardAccelerators>
+                        <KeyboardAccelerator Key="F7" />
+                        <KeyboardAccelerator Key="Down" Modifiers="Menu" />
+                    </Button.KeyboardAccelerators>
+                    <FontIcon Glyph="&#xE70D;" Style="{StaticResource CompareToolbarIconStyle}" />
+                </Button>
+                <Button AutomationProperties.Name="More options" ToolTipService.ToolTip="More options">
+                    <FontIcon Glyph="&#xE712;" Style="{StaticResource CompareToolbarIconStyle}" />
+                    <Button.Flyout>
+                        <MenuFlyout Opening="OnOptionsFlyoutOpening" Placement="BottomEdgeAlignedRight">
+                            <ToggleMenuFlyoutItem IsChecked="{x:Bind ViewModel.IgnoreWhitespace, Mode=TwoWay}" Text="Ignore whitespace" />
+                            <ToggleMenuFlyoutItem IsChecked="{x:Bind ViewModel.IgnoreCase, Mode=TwoWay}" Text="Ignore case" />
+                            <MenuFlyoutSeparator />
+                            <MenuFlyoutSubItem x:Name="GranularityMenu" Text="Highlight changes by" />
+                            <MenuFlyoutSeparator />
+                            <ToggleMenuFlyoutItem IsChecked="{x:Bind ViewModel.CollapseUnchanged, Mode=TwoWay}" Text="Collapse unchanged" />
+                            <ToggleMenuFlyoutItem IsChecked="{x:Bind ViewModel.WrapLines, Mode=TwoWay}" Text="Wrap lines" />
+                        </MenuFlyout>
+                    </Button.Flyout>
+                </Button>
+                <Button
+                    AutomationProperties.Name="Open in new window"
+                    Command="{x:Bind PopOutCommand, Mode=OneWay}"
+                    ToolTipService.ToolTip="Open this comparison in its own window"
+                    Visibility="{x:Bind compare:CompareView.ToVisibility(PopOutCommand), Mode=OneWay}">
+                    <FontIcon Glyph="&#xE8A7;" Style="{StaticResource CompareToolbarIconStyle}" />
+                </Button>
+            </StackPanel>
+        </Grid>
+
+        <!-- A closed InfoBar stays Visible, so each one and their panel collapse to keep the spacing single. -->
+        <StackPanel
+            Grid.Row="1"
+            Margin="{StaticResource CompareInfoBarMargin}"
+            Spacing="{StaticResource CompareInfoBarSpacing}"
+            Visibility="{x:Bind compare:CompareView.ToVisibilityWhenAny(ViewModel.HasError, ViewModel.IsApproximate, ViewModel.IsIdentical), Mode=OneWay}">
+            <InfoBar
+                Title="Couldn't compare the selections"
+                IsClosable="False"
+                IsOpen="{x:Bind ViewModel.HasError, Mode=OneWay}"
+                Message="{x:Bind ViewModel.ErrorMessage, Mode=OneWay}"
+                Severity="Error"
+                Visibility="{x:Bind ViewModel.HasError, Mode=OneWay}" />
+            <InfoBar
+                IsClosable="False"
+                IsOpen="{x:Bind ViewModel.IsApproximate, Mode=OneWay}"
+                Message="Large or very different inputs: showing an approximate diff."
+                Severity="Warning"
+                Visibility="{x:Bind ViewModel.IsApproximate, Mode=OneWay}" />
+            <InfoBar
+                IsClosable="False"
+                IsOpen="{x:Bind ViewModel.IsIdentical, Mode=OneWay}"
+                Message="The selections are identical"
+                Severity="Success"
+                Visibility="{x:Bind ViewModel.IsIdentical, Mode=OneWay}" />
+        </StackPanel>
+
+        <!-- Column header and rows share one column layout so the side pickers sit exactly above their text. -->
+        <Grid
+            Grid.Row="2"
+            Background="{ThemeResource LayerFillColorDefaultBrush}"
+            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+            BorderThickness="{StaticResource CompareLayerBorderThickness}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <Border Width="{StaticResource CompareGutterWidth}" />
+                <ComboBox
+                    Grid.Column="1"
+                    Margin="{StaticResource CompareColumnHeaderMargin}"
+                    HorizontalAlignment="Stretch"
+                    AutomationProperties.Name="Left side"
+                    ItemTemplate="{StaticResource CompareSelectionTemplate}"
+                    ItemsSource="{x:Bind ViewModel.Selections}"
+                    SelectedIndex="{x:Bind ViewModel.LeftIndex, Mode=TwoWay}" />
+                <Border
+                    Grid.Column="2"
+                    Width="{StaticResource CompareGutterWidth}"
+                    BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}"
+                    BorderThickness="{StaticResource CompareDividerThickness}">
+                    <Button
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        AutomationProperties.Name="Swap sides"
+                        Command="{x:Bind ViewModel.SwapCommand}"
+                        ToolTipService.ToolTip="Swap sides">
+                        <FontIcon Glyph="&#xE8AB;" Style="{StaticResource CompareToolbarIconStyle}" />
+                    </Button>
+                </Border>
+                <ComboBox
+                    Grid.Column="3"
+                    Margin="{StaticResource CompareColumnHeaderMargin}"
+                    HorizontalAlignment="Stretch"
+                    AutomationProperties.Name="Right side"
+                    ItemTemplate="{StaticResource CompareSelectionTemplate}"
+                    ItemsSource="{x:Bind ViewModel.Selections}"
+                    SelectedIndex="{x:Bind ViewModel.RightIndex, Mode=TwoWay}" />
+            </Grid>
+
+            <ListView
+                x:Name="RowsList"
+                Grid.Row="1"
+                AutomationProperties.Name="Differences"
+                IsItemClickEnabled="True"
+                ItemClick="OnRowClicked"
+                ItemContainerStyle="{StaticResource CompareRowContainerStyle}"
+                ItemsSource="{x:Bind ViewModel.Rows, Mode=OneWay}"
+                SelectionMode="None">
+                <!-- Entrance animations on hundreds of thousands of rows would only cost frames. -->
+                <ListView.ItemContainerTransitions>
+                    <TransitionCollection />
+                </ListView.ItemContainerTransitions>
+                <ListView.ItemTemplate>
+                    <DataTemplate x:DataType="diff:TextDiffRow">
+                        <Grid AutomationProperties.Name="{x:Bind compare:CompareRowFormatter.AccessibleName(Kind, LeftLineNumber, RightLineNumber, CollapsedLineCount)}">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+
+                            <!-- Tint layers, one per kind, because theme brushes cannot be picked by a bound value. -->
+                            <Border
+                                Grid.ColumnSpan="2"
+                                Background="{ThemeResource CompareDeletedLineBrush}"
+                                Visibility="{x:Bind compare:CompareRowFormatter.LeftChangeVisibility(Kind)}" />
+                            <Border
+                                Grid.ColumnSpan="2"
+                                Background="{ThemeResource CompareMissingLineBrush}"
+                                Visibility="{x:Bind compare:CompareRowFormatter.LeftMissingVisibility(Kind)}" />
+                            <Border
+                                Grid.Column="2"
+                                Grid.ColumnSpan="2"
+                                Background="{ThemeResource CompareInsertedLineBrush}"
+                                Visibility="{x:Bind compare:CompareRowFormatter.RightChangeVisibility(Kind)}" />
+                            <Border
+                                Grid.Column="2"
+                                Grid.ColumnSpan="2"
+                                Background="{ThemeResource CompareMissingLineBrush}"
+                                Visibility="{x:Bind compare:CompareRowFormatter.RightMissingVisibility(Kind)}" />
+                            <Border
+                                Grid.ColumnSpan="4"
+                                Background="{ThemeResource CompareCollapsedRowBrush}"
+                                Visibility="{x:Bind compare:CompareRowFormatter.CollapsedVisibility(Kind)}" />
+                            <Border
+                                Grid.Column="2"
+                                Grid.ColumnSpan="2"
+                                BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}"
+                                BorderThickness="{StaticResource CompareDividerThickness}" />
+
+                            <TextBlock Style="{StaticResource CompareLineNumberStyle}" Text="{x:Bind compare:CompareRowFormatter.LineNumber(Kind, LeftLineNumber)}" />
+                            <!-- Each presenter fills its TextBlock from the OneTime-bound row, so the sliced line text is read once. -->
+                            <compare:CompareLinePresenter
+                                Grid.Column="1"
+                                Margin="{StaticResource CompareLineTextMargin}"
+                                HighlightBrush="{ThemeResource CompareDeletedTextBrush}"
+                                HighlightForeground="{ThemeResource TextFillColorPrimaryBrush}"
+                                LineScroll="{StaticResource CompareLineScroll}"
+                                Row="{x:Bind}"
+                                Visibility="{x:Bind compare:CompareRowFormatter.LineVisibility(Kind)}">
+                                <TextBlock Style="{StaticResource CompareLineTextStyle}" />
+                            </compare:CompareLinePresenter>
+
+                            <TextBlock
+                                Grid.Column="2"
+                                Style="{StaticResource CompareLineNumberStyle}"
+                                Text="{x:Bind compare:CompareRowFormatter.LineNumber(Kind, RightLineNumber)}" />
+                            <compare:CompareLinePresenter
+                                Grid.Column="3"
+                                Margin="{StaticResource CompareLineTextMargin}"
+                                HighlightBrush="{ThemeResource CompareInsertedTextBrush}"
+                                HighlightForeground="{ThemeResource TextFillColorPrimaryBrush}"
+                                IsRightSide="True"
+                                LineScroll="{StaticResource CompareLineScroll}"
+                                Row="{x:Bind}"
+                                Visibility="{x:Bind compare:CompareRowFormatter.LineVisibility(Kind)}">
+                                <TextBlock Style="{StaticResource CompareLineTextStyle}" />
+                            </compare:CompareLinePresenter>
+
+                            <TextBlock
+                                Grid.Column="1"
+                                Grid.ColumnSpan="3"
+                                Style="{StaticResource CompareCollapsedTextStyle}"
+                                Text="{x:Bind compare:CompareRowFormatter.CollapsedText(CollapsedLineCount)}"
+                                ToolTipService.ToolTip="Show the hidden lines"
+                                Visibility="{x:Bind compare:CompareRowFormatter.CollapsedVisibility(Kind)}" />
+                        </Grid>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+
+            <ProgressRing
+                Grid.Row="1"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                IsActive="{x:Bind ViewModel.IsBusy, Mode=OneWay}"
+                IsHitTestVisible="False" />
+
+            <!-- Rows scroll sideways together through a shared offset, so the bar drives that offset instead of a ScrollViewer. -->
+            <ScrollBar
+                x:Name="HorizontalBar"
+                Grid.Row="2"
+                AutomationProperties.Name="Scroll lines horizontally"
+                IndicatorMode="MouseIndicator"
+                Orientation="Horizontal"
+                SmallChange="{StaticResource CompareHorizontalSmallChange}"
+                ValueChanged="OnHorizontalBarValueChanged"
+                Visibility="Collapsed" />
+        </Grid>
+    </Grid>
+</UserControl>

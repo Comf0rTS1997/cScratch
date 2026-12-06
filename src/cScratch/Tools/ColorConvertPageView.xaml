@@ -1,0 +1,27 @@
+<UserControl
+    x:Class="cScratch.Tools.ColorConvertPageView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:tools="using:cScratch.Tools">
+
+    <StackPanel Spacing="{StaticResource ScratchToolSectionSpacing}">
+        <TextBlock Style="{StaticResource ToolHintTextBlockStyle}" Text="{x:Bind ViewModel.TargetDescription, Mode=OneWay}" />
+
+        <InfoBar
+            IsClosable="False"
+            IsOpen="{x:Bind ViewModel.HasHint, Mode=OneWay}"
+            Message="{x:Bind ViewModel.Hint, Mode=OneWay}"
+            Severity="Informational"
+            Visibility="{x:Bind ViewModel.HasHint, Mode=OneWay}" />
+
+        <InfoBar
+            Title="That didn't work"
+            IsClosable="False"
+            IsOpen="{x:Bind ViewModel.HasError, Mode=OneWay}"
+            Message="{x:Bind ViewModel.ErrorMessage, Mode=OneWay}"
+            Severity="Error"
+            Visibility="{x:Bind ViewModel.HasError, Mode=OneWay}" />
+
+        <tools:ColorConvertOutputView ViewModel="{x:Bind ViewModel.Output}" />
+    </StackPanel>
+</UserControl>

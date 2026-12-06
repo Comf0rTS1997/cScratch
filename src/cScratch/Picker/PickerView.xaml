@@ -1,0 +1,273 @@
+<UserControl
+    x:Class="cScratch.Picker.PickerView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:icons="using:cScratch.Icons"
+    xmlns:viewModels="using:cScratch.ViewModels"
+    SizeChanged="OnSizeChanged">
+
+    <Grid>
+        <VisualStateManager.VisualStateGroups>
+            <VisualStateGroup x:Name="StatusStates">
+                <VisualState x:Name="NormalStatus" />
+                <VisualState x:Name="InfoStatus">
+                    <VisualState.Setters>
+                        <Setter Target="MessageIconBackground.Foreground" Value="{ThemeResource SystemFillColorAttentionBrush}" />
+                        <Setter Target="MessageIconGlyph.Glyph" Value="{ThemeResource InfoBarInformationalIconGlyph}" />
+                        <Setter Target="MessageIconGlyph.Foreground" Value="{ThemeResource InfoBarInformationalSeverityIconForeground}" />
+                    </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="ErrorStatus">
+                    <VisualState.Setters>
+                        <Setter Target="MessageIconBackground.Foreground" Value="{ThemeResource SystemFillColorCriticalBrush}" />
+                        <Setter Target="MessageIconGlyph.Glyph" Value="{ThemeResource InfoBarErrorIconGlyph}" />
+                        <Setter Target="MessageIconGlyph.Foreground" Value="{ThemeResource InfoBarErrorSeverityIconForeground}" />
+                    </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="SuccessStatus">
+                    <VisualState.Setters>
+                        <Setter Target="MessageIconBackground.Foreground" Value="{ThemeResource SystemFillColorSuccessBrush}" />
+                        <Setter Target="MessageIconGlyph.Glyph" Value="{ThemeResource InfoBarSuccessIconGlyph}" />
+                        <Setter Target="MessageIconGlyph.Foreground" Value="{ThemeResource InfoBarSuccessSeverityIconForeground}" />
+                    </VisualState.Setters>
+                </VisualState>
+            </VisualStateGroup>
+        </VisualStateManager.VisualStateGroups>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Pushes the pill down to the toolbar row; it has no fill, so it never takes hits. -->
+        <Border Height="{x:Bind TitleBarHeight, Mode=OneWay}" />
+
+        <!-- The smoke layer stays in the tree so its opacity can animate both ways, and stops hit testing while closed. -->
+        <Border
+            x:Name="Overlay"
+            Grid.RowSpan="2"
+            Background="{ThemeResource SmokeFillColorDefaultBrush}"
+            IsHitTestVisible="{x:Bind ViewModel.IsOpen, Mode=OneWay, FallbackValue=False}"
+            Opacity="0"
+            Tapped="OnOverlayTapped" />
+
+        <!-- One surface: the idle pill, the search box and the results all live in it, so they share a z-level. -->
+        <Grid
+            x:Name="SearchSurface"
+            Grid.Row="1"
+            Width="{StaticResource ScratchPickerClosedWidth}"
+            Margin="{StaticResource ScratchPickerPillMargin}"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Top"
+            PreviewKeyDown="OnSurfacePreviewKeyDown">
+
+            <Border
+                x:Name="PillChrome"
+                Background="{ThemeResource ControlFillColorDefaultBrush}"
+                BorderBrush="{ThemeResource ControlStrokeColorDefaultBrush}"
+                BorderThickness="{StaticResource ScratchPickerPillBorderThickness}"
+                CornerRadius="{StaticResource ScratchPickerCornerRadius}" />
+
+            <Border
+                x:Name="OpenChrome"
+                Background="{ThemeResource AcrylicInAppFillColorDefaultBrush}"
+                BorderBrush="{ThemeResource SurfaceStrokeColorFlyoutBrush}"
+                BorderThickness="{ThemeResource FlyoutBorderThemeThickness}"
+                CornerRadius="{StaticResource ScratchPickerCornerRadius}"
+                Opacity="0">
+                <Border.Shadow>
+                    <ThemeShadow x:Name="SurfaceShadow" />
+                </Border.Shadow>
+            </Border>
+
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <Grid Height="{StaticResource ScratchPickerPillHeight}">
+                    <Grid x:Name="PromptLayer">
+                        <Button
+                            Padding="{StaticResource ScratchPickerPillPadding}"
+                            HorizontalAlignment="Stretch"
+                            VerticalAlignment="Stretch"
+                            HorizontalContentAlignment="Center"
+                            AutomationProperties.Name="{x:Bind ViewModel.PromptText, Mode=OneWay, FallbackValue=Command picker}"
+                            Command="{x:Bind OpenCommand, Mode=OneWay}"
+                            CornerRadius="{StaticResource ScratchPickerCornerRadius}"
+                            IsHitTestVisible="{x:Bind IsClosed(ViewModel.IsOpen), Mode=OneWay, FallbackValue=True}"
+                            IsTabStop="{x:Bind IsClosed(ViewModel.IsOpen), Mode=OneWay, FallbackValue=True}"
+                            Style="{StaticResource SubtleButtonStyle}"
+                            ToolTipService.ToolTip="{x:Bind ToPillToolTip(ViewModel.Status.Text, ViewModel.PromptToolTip), Mode=OneWay}">
+                            <Grid>
+                                <StackPanel
+                                    x:Name="PromptContent"
+                                    HorizontalAlignment="Center"
+                                    Orientation="Horizontal"
+                                    Spacing="{StaticResource ScratchPickerPromptSpacing}">
+                                    <FontIcon
+                                        VerticalAlignment="Center"
+                                        FontSize="{StaticResource ScratchPickerPillIconSize}"
+                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                        Glyph="{x:Bind icons:ShellIconGlyphs.Keyboard}"
+                                        Style="{StaticResource ScratchShellIconStyle}" />
+                                    <TextBlock
+                                        VerticalAlignment="Center"
+                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                        MaxLines="1"
+                                        Style="{StaticResource BodyTextBlockStyle}"
+                                        Text="{x:Bind ViewModel.PromptText, Mode=OneWay}"
+                                        TextTrimming="CharacterEllipsis"
+                                        TextWrapping="NoWrap" />
+                                </StackPanel>
+
+                                <!-- Shown instead of the prompt while a status message is up; the glyph colours come from the severity states. -->
+                                <Grid
+                                    x:Name="MessageContent"
+                                    HorizontalAlignment="Center"
+                                    ColumnSpacing="{StaticResource ScratchPickerPromptSpacing}"
+                                    Opacity="0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <Grid VerticalAlignment="Center">
+                                        <FontIcon
+                                            x:Name="MessageIconBackground"
+                                            FontFamily="{ThemeResource SymbolThemeFontFamily}"
+                                            FontSize="{StaticResource ScratchPickerSeverityIconSize}"
+                                            Glyph="{ThemeResource InfoBarIconBackgroundGlyph}" />
+                                        <FontIcon
+                                            x:Name="MessageIconGlyph"
+                                            FontFamily="{ThemeResource SymbolThemeFontFamily}"
+                                            FontSize="{StaticResource ScratchPickerSeverityIconSize}" />
+                                    </Grid>
+
+                                    <TextBlock
+                                        x:Name="MessageText"
+                                        Grid.Column="1"
+                                        VerticalAlignment="Center"
+                                        Foreground="{ThemeResource TextFillColorPrimaryBrush}"
+                                        MaxLines="1"
+                                        Style="{StaticResource BodyTextBlockStyle}"
+                                        TextTrimming="CharacterEllipsis"
+                                        TextWrapping="NoWrap" />
+                                </Grid>
+                            </Grid>
+                        </Button>
+                    </Grid>
+
+                    <Grid
+                        x:Name="SearchLayer"
+                        IsHitTestVisible="{x:Bind ViewModel.IsOpen, Mode=OneWay, FallbackValue=False}"
+                        Opacity="0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <FontIcon
+                            Margin="{StaticResource ScratchPickerSearchIconMargin}"
+                            FontSize="{StaticResource ScratchPickerPillIconSize}"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Glyph="{x:Bind icons:ShellIconGlyphs.Search}"
+                            Style="{StaticResource ScratchShellIconStyle}" />
+
+                        <!-- The surface draws the box, so the chrome is off; the see-through background is theme-aware because the caret inverts it. -->
+                        <TextBox
+                            x:Name="SearchBox"
+                            Grid.Column="1"
+                            VerticalAlignment="Center"
+                            AutomationProperties.Name="Search scripts and tools"
+                            BorderThickness="0"
+                            IsSpellCheckEnabled="False"
+                            IsTextPredictionEnabled="False"
+                            IsTabStop="{x:Bind ViewModel.IsOpen, Mode=OneWay, FallbackValue=False}"
+                            PlaceholderText="Search scripts and tools"
+                            TextChanged="OnSearchBoxTextChanged"
+                            Text="{x:Bind ViewModel.Query, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
+                            <TextBox.Resources>
+                                <SolidColorBrush x:Key="TextControlBackground" Color="{ThemeResource ScratchSearchBoxBackgroundColor}" />
+                                <SolidColorBrush x:Key="TextControlBackgroundPointerOver" Color="{ThemeResource ScratchSearchBoxBackgroundColor}" />
+                                <SolidColorBrush x:Key="TextControlBackgroundFocused" Color="{ThemeResource ScratchSearchBoxBackgroundColor}" />
+                                <SolidColorBrush x:Key="TextControlBackgroundDisabled" Color="{ThemeResource ScratchSearchBoxBackgroundColor}" />
+                                <SolidColorBrush x:Key="TextControlBorderBrush" Color="Transparent" />
+                                <SolidColorBrush x:Key="TextControlBorderBrushPointerOver" Color="Transparent" />
+                                <SolidColorBrush x:Key="TextControlBorderBrushFocused" Color="Transparent" />
+                                <SolidColorBrush x:Key="TextControlBorderBrushDisabled" Color="Transparent" />
+                                <SolidColorBrush x:Key="TextControlElevationBorderBrush" Color="Transparent" />
+                                <SolidColorBrush x:Key="TextControlElevationBorderFocusedBrush" Color="Transparent" />
+                                <Thickness x:Key="TextControlBorderThemeThickness">0</Thickness>
+                                <Thickness x:Key="TextControlBorderThemeThicknessFocused">0</Thickness>
+                            </TextBox.Resources>
+                        </TextBox>
+                    </Grid>
+                </Grid>
+
+                <!-- Starts hidden and collapsed; the motion code animates its height so the results slide out from under the box. -->
+                <Border
+                    x:Name="ResultsHost"
+                    Grid.Row="1"
+                    Height="0"
+                    BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}"
+                    BorderThickness="{StaticResource ScratchPickerListBorderThickness}"
+                    SizeChanged="OnResultsHostSizeChanged"
+                    Visibility="Collapsed">
+                    <Border.Clip>
+                        <RectangleGeometry x:Name="ResultsClip" />
+                    </Border.Clip>
+
+                    <ListView
+                        x:Name="ResultsList"
+                        VerticalAlignment="Top"
+                        Padding="{StaticResource ScratchPickerListPadding}"
+                        AutomationProperties.Name="Scripts and tools"
+                        IsItemClickEnabled="True"
+                        ItemClick="OnResultsItemClick"
+                        Opacity="0"
+                        SelectedIndex="{x:Bind ViewModel.SelectedIndex, Mode=TwoWay, FallbackValue=-1}"
+                        SelectionChanged="OnResultsSelectionChanged"
+                        SelectionMode="Single">
+                        <ListView.RenderTransform>
+                            <CompositeTransform x:Name="ResultsTransform" />
+                        </ListView.RenderTransform>
+                        <ListView.ItemTemplate>
+                            <DataTemplate x:DataType="viewModels:PickerEntry">
+                                <Grid Height="{StaticResource ScratchPickerRowHeight}" ColumnSpacing="{StaticResource ScratchPickerRowSpacing}">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <FontIcon
+                                        VerticalAlignment="Center"
+                                        FontFamily="{ThemeResource SymbolThemeFontFamily}"
+                                        FontSize="{StaticResource ScratchPickerIconGlyphSize}"
+                                        Glyph="{x:Bind Glyph}" />
+
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                        <TextBlock
+                                            MaxLines="1"
+                                            Style="{StaticResource BodyStrongTextBlockStyle}"
+                                            Text="{x:Bind Title}"
+                                            TextTrimming="CharacterEllipsis"
+                                            TextWrapping="NoWrap" />
+                                        <TextBlock
+                                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                            MaxLines="1"
+                                            Style="{StaticResource CaptionTextBlockStyle}"
+                                            Text="{x:Bind Subtitle}"
+                                            TextTrimming="CharacterEllipsis"
+                                            TextWrapping="NoWrap" />
+                                    </StackPanel>
+                                </Grid>
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+                    </ListView>
+                </Border>
+            </Grid>
+        </Grid>
+    </Grid>
+</UserControl>

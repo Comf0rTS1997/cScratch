@@ -1,0 +1,352 @@
+﻿<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- Ported from the original Colors.swift; Default mirrors Dark because WinUI resolves the dark theme through it. -->
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Light">
+            <Color x:Key="ScratchRedColor">#B91843</Color>
+            <SolidColorBrush x:Key="ScratchRedBrush" Color="{StaticResource ScratchRedColor}" />
+
+            <Color x:Key="ScratchBlueColor">#006AB7</Color>
+            <SolidColorBrush x:Key="ScratchBlueBrush" Color="{StaticResource ScratchBlueColor}" />
+
+            <Color x:Key="ScratchGreenColor">#00B200</Color>
+            <SolidColorBrush x:Key="ScratchGreenBrush" Color="{StaticResource ScratchGreenColor}" />
+
+            <Color x:Key="ScratchPurpleColor">#F8A5F8</Color>
+            <SolidColorBrush x:Key="ScratchPurpleBrush" Color="{StaticResource ScratchPurpleColor}" />
+
+            <Color x:Key="ScratchCyanColor">#00B1B7</Color>
+            <SolidColorBrush x:Key="ScratchCyanBrush" Color="{StaticResource ScratchCyanColor}" />
+
+            <Color x:Key="ScratchOrangeColor">#FF652D</Color>
+            <SolidColorBrush x:Key="ScratchOrangeBrush" Color="{StaticResource ScratchOrangeColor}" />
+
+            <Color x:Key="ScratchBodyColor">#1A1A1A</Color>
+            <SolidColorBrush x:Key="ScratchBodyBrush" Color="{StaticResource ScratchBodyColor}" />
+
+            <Color x:Key="ScratchCommentColor">#888EA6</Color>
+            <SolidColorBrush x:Key="ScratchCommentBrush" Color="{StaticResource ScratchCommentColor}" />
+
+            <Color x:Key="ScratchBackgroundColor">#F2F2F2</Color>
+            <SolidColorBrush x:Key="ScratchBackgroundBrush" Color="{StaticResource ScratchBackgroundColor}" />
+
+            <Color x:Key="ScratchGutterColor">#F0F0F0</Color>
+            <SolidColorBrush x:Key="ScratchGutterBrush" Color="{StaticResource ScratchGutterColor}" />
+
+            <Color x:Key="ScratchSeparatorColor">#DCDCDC</Color>
+            <SolidColorBrush x:Key="ScratchSeparatorBrush" Color="{StaticResource ScratchSeparatorColor}" />
+
+            <Color x:Key="ScratchLineNumberColor">#646464</Color>
+            <SolidColorBrush x:Key="ScratchLineNumberBrush" Color="{StaticResource ScratchLineNumberColor}" />
+
+            <Color x:Key="ScratchSelectionColor">#3070B5</Color>
+            <SolidColorBrush x:Key="ScratchSelectionBrush" Color="{StaticResource ScratchSelectionColor}" />
+
+            <Color x:Key="ScratchSelectionTextColor">#FFFFFF</Color>
+            <SolidColorBrush x:Key="ScratchSelectionTextBrush" Color="{StaticResource ScratchSelectionTextColor}" />
+
+            <Color x:Key="ScratchPopoverColor">#F2F2F2</Color>
+            <SolidColorBrush x:Key="ScratchPopoverBrush" Color="{StaticResource ScratchPopoverColor}" />
+
+            <Color x:Key="ScratchPopoverBorderColor">#DCDCDC</Color>
+            <SolidColorBrush x:Key="ScratchPopoverBorderBrush" Color="{StaticResource ScratchPopoverBorderColor}" />
+
+            <Color x:Key="ScratchPopoverOutlineColor">#969696</Color>
+            <SolidColorBrush x:Key="ScratchPopoverOutlineBrush" Color="{StaticResource ScratchPopoverOutlineColor}" />
+
+            <Color x:Key="ScratchOverlayColor">#99D9D9D9</Color>
+            <SolidColorBrush x:Key="ScratchOverlayBrush" Color="{StaticResource ScratchOverlayColor}" />
+
+            <Color x:Key="ScratchStatusNormalColor">#D9D9D9</Color>
+            <SolidColorBrush x:Key="ScratchStatusNormalBrush" Color="{StaticResource ScratchStatusNormalColor}" />
+
+            <Color x:Key="ScratchStatusSuccessColor">#9AFF00</Color>
+            <SolidColorBrush x:Key="ScratchStatusSuccessBrush" Color="{StaticResource ScratchStatusSuccessColor}" />
+
+            <Color x:Key="ScratchStatusInfoColor">#80E2FF</Color>
+            <SolidColorBrush x:Key="ScratchStatusInfoBrush" Color="{StaticResource ScratchStatusInfoColor}" />
+
+            <Color x:Key="ScratchStatusErrorColor">#FF4C7C</Color>
+            <SolidColorBrush x:Key="ScratchStatusErrorBrush" Color="{StaticResource ScratchStatusErrorColor}" />
+
+            <Color x:Key="ScratchStatusUpdateColor">#F8A5F8</Color>
+            <SolidColorBrush x:Key="ScratchStatusUpdateBrush" Color="{StaticResource ScratchStatusUpdateColor}" />
+
+            <Color x:Key="ScratchSyntaxCommentColor">#888EA6</Color>
+            <SolidColorBrush x:Key="ScratchSyntaxCommentBrush" Color="{StaticResource ScratchSyntaxCommentColor}" />
+
+            <Color x:Key="ScratchSyntaxStringColor">#B91843</Color>
+            <SolidColorBrush x:Key="ScratchSyntaxStringBrush" Color="{StaticResource ScratchSyntaxStringColor}" />
+
+            <Color x:Key="ScratchSyntaxAttributeColor">#00B1B7</Color>
+            <SolidColorBrush x:Key="ScratchSyntaxAttributeBrush" Color="{StaticResource ScratchSyntaxAttributeColor}" />
+
+            <Color x:Key="ScratchSyntaxNumberColor">#FF652D</Color>
+            <SolidColorBrush x:Key="ScratchSyntaxNumberBrush" Color="{StaticResource ScratchSyntaxNumberColor}" />
+
+            <Color x:Key="ScratchSyntaxExtraColor">#006AB7</Color>
+            <SolidColorBrush x:Key="ScratchSyntaxExtraBrush" Color="{StaticResource ScratchSyntaxExtraColor}" />
+
+            <Color x:Key="ScratchSyntaxKeywordColor">#00B200</Color>
+            <SolidColorBrush x:Key="ScratchSyntaxKeywordBrush" Color="{StaticResource ScratchSyntaxKeywordColor}" />
+
+            <!-- Multi-selection mark backgrounds; opaque and pale so syntax colours stay readable. -->
+            <Color x:Key="ScratchMark0Color">#FFF0A0</Color>
+            <SolidColorBrush x:Key="ScratchMark0Brush" Color="{StaticResource ScratchMark0Color}" />
+
+            <Color x:Key="ScratchMark1Color">#C8F1CC</Color>
+            <SolidColorBrush x:Key="ScratchMark1Brush" Color="{StaticResource ScratchMark1Color}" />
+
+            <Color x:Key="ScratchMark2Color">#C2EEF0</Color>
+            <SolidColorBrush x:Key="ScratchMark2Brush" Color="{StaticResource ScratchMark2Color}" />
+
+            <Color x:Key="ScratchMark3Color">#F9CFE8</Color>
+            <SolidColorBrush x:Key="ScratchMark3Brush" Color="{StaticResource ScratchMark3Color}" />
+
+            <Color x:Key="ScratchMark4Color">#FFD8B0</Color>
+            <SolidColorBrush x:Key="ScratchMark4Brush" Color="{StaticResource ScratchMark4Color}" />
+
+            <Color x:Key="ScratchMark5Color">#DDD3FF</Color>
+            <SolidColorBrush x:Key="ScratchMark5Brush" Color="{StaticResource ScratchMark5Color}" />
+
+            <!-- Find highlights; grey and red stay apart from the six mark colours and from the blue accent. -->
+            <Color x:Key="ScratchFindMatchColor">#C8CDD6</Color>
+            <SolidColorBrush x:Key="ScratchFindMatchBrush" Color="{StaticResource ScratchFindMatchColor}" />
+
+            <Color x:Key="ScratchFindCurrentColor">#FF9F9F</Color>
+            <SolidColorBrush x:Key="ScratchFindCurrentBrush" Color="{StaticResource ScratchFindCurrentColor}" />
+        </ResourceDictionary>
+
+        <ResourceDictionary x:Key="Dark">
+            <Color x:Key="ScratchRedColor">#FF4C7C</Color>
+            <SolidColorBrush x:Key="ScratchRedBrush" Color="{StaticResource ScratchRedColor}" />
+
+            <Color x:Key="ScratchBlueColor">#80E2FF</Color>
+            <SolidColorBrush x:Key="ScratchBlueBrush" Color="{StaticResource ScratchBlueColor}" />
+
+            <Color x:Key="ScratchGreenColor">#9AFF00</Color>
+            <SolidColorBrush x:Key="ScratchGreenBrush" Color="{StaticResource ScratchGreenColor}" />
+
+            <Color x:Key="ScratchPurpleColor">#760076</Color>
+            <SolidColorBrush x:Key="ScratchPurpleBrush" Color="{StaticResource ScratchPurpleColor}" />
+
+            <Color x:Key="ScratchCyanColor">#29F2CC</Color>
+            <SolidColorBrush x:Key="ScratchCyanBrush" Color="{StaticResource ScratchCyanColor}" />
+
+            <Color x:Key="ScratchOrangeColor">#FFB24C</Color>
+            <SolidColorBrush x:Key="ScratchOrangeBrush" Color="{StaticResource ScratchOrangeColor}" />
+
+            <Color x:Key="ScratchBodyColor">#FFFFFF</Color>
+            <SolidColorBrush x:Key="ScratchBodyBrush" Color="{StaticResource ScratchBodyColor}" />
+
+            <Color x:Key="ScratchCommentColor">#888EA6</Color>
+            <SolidColorBrush x:Key="ScratchCommentBrush" Color="{StaticResource ScratchCommentColor}" />
+
+            <Color x:Key="ScratchBackgroundColor">#1F1F1F</Color>
+            <SolidColorBrush x:Key="ScratchBackgroundBrush" Color="{StaticResource ScratchBackgroundColor}" />
+
+            <Color x:Key="ScratchGutterColor">#1B1B1B</Color>
+            <SolidColorBrush x:Key="ScratchGutterBrush" Color="{StaticResource ScratchGutterColor}" />
+
+            <Color x:Key="ScratchSeparatorColor">#2D2D2D</Color>
+            <SolidColorBrush x:Key="ScratchSeparatorBrush" Color="{StaticResource ScratchSeparatorColor}" />
+
+            <Color x:Key="ScratchLineNumberColor">#646464</Color>
+            <SolidColorBrush x:Key="ScratchLineNumberBrush" Color="{StaticResource ScratchLineNumberColor}" />
+
+            <Color x:Key="ScratchSelectionColor">#3070B5</Color>
+            <SolidColorBrush x:Key="ScratchSelectionBrush" Color="{StaticResource ScratchSelectionColor}" />
+
+            <Color x:Key="ScratchSelectionTextColor">#FFFFFF</Color>
+            <SolidColorBrush x:Key="ScratchSelectionTextBrush" Color="{StaticResource ScratchSelectionTextColor}" />
+
+            <Color x:Key="ScratchPopoverColor">#1F1F1F</Color>
+            <SolidColorBrush x:Key="ScratchPopoverBrush" Color="{StaticResource ScratchPopoverColor}" />
+
+            <Color x:Key="ScratchPopoverBorderColor">#4B4B4B</Color>
+            <SolidColorBrush x:Key="ScratchPopoverBorderBrush" Color="{StaticResource ScratchPopoverBorderColor}" />
+
+            <Color x:Key="ScratchPopoverOutlineColor">#141414</Color>
+            <SolidColorBrush x:Key="ScratchPopoverOutlineBrush" Color="{StaticResource ScratchPopoverOutlineColor}" />
+
+            <Color x:Key="ScratchOverlayColor">#99141414</Color>
+            <SolidColorBrush x:Key="ScratchOverlayBrush" Color="{StaticResource ScratchOverlayColor}" />
+
+            <Color x:Key="ScratchStatusNormalColor">#4D4D4D</Color>
+            <SolidColorBrush x:Key="ScratchStatusNormalBrush" Color="{StaticResource ScratchStatusNormalColor}" />
+
+            <Color x:Key="ScratchStatusSuccessColor">#00B200</Color>
+            <SolidColorBrush x:Key="ScratchStatusSuccessBrush" Color="{StaticResource ScratchStatusSuccessColor}" />
+
+            <Color x:Key="ScratchStatusInfoColor">#006AB7</Color>
+            <SolidColorBrush x:Key="ScratchStatusInfoBrush" Color="{StaticResource ScratchStatusInfoColor}" />
+
+            <Color x:Key="ScratchStatusErrorColor">#B91843</Color>
+            <SolidColorBrush x:Key="ScratchStatusErrorBrush" Color="{StaticResource ScratchStatusErrorColor}" />
+
+            <Color x:Key="ScratchStatusUpdateColor">#760076</Color>
+            <SolidColorBrush x:Key="ScratchStatusUpdateBrush" Color="{StaticResource ScratchStatusUpdateColor}" />
+
+            <Color x:Key="ScratchSyntaxCommentColor">#888EA6</Color>
+            <SolidColorBrush x:Key="ScratchSyntaxCommentBrush" Color="{StaticResource ScratchSyntaxCommentColor}" />
+
+            <Color x:Key="ScratchSyntaxStringColor">#FF4C7C</Color>
+            <SolidColorBrush x:Key="ScratchSyntaxStringBrush" Color="{StaticResource ScratchSyntaxStringColor}" />
+
+            <Color x:Key="ScratchSyntaxAttributeColor">#29F2CC</Color>
+            <SolidColorBrush x:Key="ScratchSyntaxAttributeBrush" Color="{StaticResource ScratchSyntaxAttributeColor}" />
+
+            <Color x:Key="ScratchSyntaxNumberColor">#FFB24C</Color>
+            <SolidColorBrush x:Key="ScratchSyntaxNumberBrush" Color="{StaticResource ScratchSyntaxNumberColor}" />
+
+            <Color x:Key="ScratchSyntaxExtraColor">#80E2FF</Color>
+            <SolidColorBrush x:Key="ScratchSyntaxExtraBrush" Color="{StaticResource ScratchSyntaxExtraColor}" />
+
+            <Color x:Key="ScratchSyntaxKeywordColor">#9AFF00</Color>
+            <SolidColorBrush x:Key="ScratchSyntaxKeywordBrush" Color="{StaticResource ScratchSyntaxKeywordColor}" />
+
+            <!-- Multi-selection mark backgrounds; opaque and dark so syntax colours stay readable. -->
+            <Color x:Key="ScratchMark0Color">#5A4E16</Color>
+            <SolidColorBrush x:Key="ScratchMark0Brush" Color="{StaticResource ScratchMark0Color}" />
+
+            <Color x:Key="ScratchMark1Color">#1F5130</Color>
+            <SolidColorBrush x:Key="ScratchMark1Brush" Color="{StaticResource ScratchMark1Color}" />
+
+            <Color x:Key="ScratchMark2Color">#145358</Color>
+            <SolidColorBrush x:Key="ScratchMark2Brush" Color="{StaticResource ScratchMark2Color}" />
+
+            <Color x:Key="ScratchMark3Color">#5C2450</Color>
+            <SolidColorBrush x:Key="ScratchMark3Brush" Color="{StaticResource ScratchMark3Color}" />
+
+            <Color x:Key="ScratchMark4Color">#5F3A16</Color>
+            <SolidColorBrush x:Key="ScratchMark4Brush" Color="{StaticResource ScratchMark4Color}" />
+
+            <Color x:Key="ScratchMark5Color">#3F2F6B</Color>
+            <SolidColorBrush x:Key="ScratchMark5Brush" Color="{StaticResource ScratchMark5Color}" />
+
+            <!-- Find highlights; grey and red stay apart from the six mark colours and from the blue accent. -->
+            <Color x:Key="ScratchFindMatchColor">#4A4A52</Color>
+            <SolidColorBrush x:Key="ScratchFindMatchBrush" Color="{StaticResource ScratchFindMatchColor}" />
+
+            <Color x:Key="ScratchFindCurrentColor">#A33636</Color>
+            <SolidColorBrush x:Key="ScratchFindCurrentBrush" Color="{StaticResource ScratchFindCurrentColor}" />
+        </ResourceDictionary>
+
+        <ResourceDictionary x:Key="Default">
+            <Color x:Key="ScratchRedColor">#FF4C7C</Color>
+            <SolidColorBrush x:Key="ScratchRedBrush" Color="{StaticResource ScratchRedColor}" />
+
+            <Color x:Key="ScratchBlueColor">#80E2FF</Color>
+            <SolidColorBrush x:Key="ScratchBlueBrush" Color="{StaticResource ScratchBlueColor}" />
+
+            <Color x:Key="ScratchGreenColor">#9AFF00</Color>
+            <SolidColorBrush x:Key="ScratchGreenBrush" Color="{StaticResource ScratchGreenColor}" />
+
+            <Color x:Key="ScratchPurpleColor">#760076</Color>
+            <SolidColorBrush x:Key="ScratchPurpleBrush" Color="{StaticResource ScratchPurpleColor}" />
+
+            <Color x:Key="ScratchCyanColor">#29F2CC</Color>
+            <SolidColorBrush x:Key="ScratchCyanBrush" Color="{StaticResource ScratchCyanColor}" />
+
+            <Color x:Key="ScratchOrangeColor">#FFB24C</Color>
+            <SolidColorBrush x:Key="ScratchOrangeBrush" Color="{StaticResource ScratchOrangeColor}" />
+
+            <Color x:Key="ScratchBodyColor">#FFFFFF</Color>
+            <SolidColorBrush x:Key="ScratchBodyBrush" Color="{StaticResource ScratchBodyColor}" />
+
+            <Color x:Key="ScratchCommentColor">#888EA6</Color>
+            <SolidColorBrush x:Key="ScratchCommentBrush" Color="{StaticResource ScratchCommentColor}" />
+
+            <Color x:Key="ScratchBackgroundColor">#1F1F1F</Color>
+            <SolidColorBrush x:Key="ScratchBackgroundBrush" Color="{StaticResource ScratchBackgroundColor}" />
+
+            <Color x:Key="ScratchGutterColor">#1B1B1B</Color>
+            <SolidColorBrush x:Key="ScratchGutterBrush" Color="{StaticResource ScratchGutterColor}" />
+
+            <Color x:Key="ScratchSeparatorColor">#2D2D2D</Color>
+            <SolidColorBrush x:Key="ScratchSeparatorBrush" Color="{StaticResource ScratchSeparatorColor}" />
+
+            <Color x:Key="ScratchLineNumberColor">#646464</Color>
+            <SolidColorBrush x:Key="ScratchLineNumberBrush" Color="{StaticResource ScratchLineNumberColor}" />
+
+            <Color x:Key="ScratchSelectionColor">#3070B5</Color>
+            <SolidColorBrush x:Key="ScratchSelectionBrush" Color="{StaticResource ScratchSelectionColor}" />
+
+            <Color x:Key="ScratchSelectionTextColor">#FFFFFF</Color>
+            <SolidColorBrush x:Key="ScratchSelectionTextBrush" Color="{StaticResource ScratchSelectionTextColor}" />
+
+            <Color x:Key="ScratchPopoverColor">#1F1F1F</Color>
+            <SolidColorBrush x:Key="ScratchPopoverBrush" Color="{StaticResource ScratchPopoverColor}" />
+
+            <Color x:Key="ScratchPopoverBorderColor">#4B4B4B</Color>
+            <SolidColorBrush x:Key="ScratchPopoverBorderBrush" Color="{StaticResource ScratchPopoverBorderColor}" />
+
+            <Color x:Key="ScratchPopoverOutlineColor">#141414</Color>
+            <SolidColorBrush x:Key="ScratchPopoverOutlineBrush" Color="{StaticResource ScratchPopoverOutlineColor}" />
+
+            <Color x:Key="ScratchOverlayColor">#99141414</Color>
+            <SolidColorBrush x:Key="ScratchOverlayBrush" Color="{StaticResource ScratchOverlayColor}" />
+
+            <Color x:Key="ScratchStatusNormalColor">#4D4D4D</Color>
+            <SolidColorBrush x:Key="ScratchStatusNormalBrush" Color="{StaticResource ScratchStatusNormalColor}" />
+
+            <Color x:Key="ScratchStatusSuccessColor">#00B200</Color>
+            <SolidColorBrush x:Key="ScratchStatusSuccessBrush" Color="{StaticResource ScratchStatusSuccessColor}" />
+
+            <Color x:Key="ScratchStatusInfoColor">#006AB7</Color>
+            <SolidColorBrush x:Key="ScratchStatusInfoBrush" Color="{StaticResource ScratchStatusInfoColor}" />
+
+            <Color x:Key="ScratchStatusErrorColor">#B91843</Color>
+            <SolidColorBrush x:Key="ScratchStatusErrorBrush" Color="{StaticResource ScratchStatusErrorColor}" />
+
+            <Color x:Key="ScratchStatusUpdateColor">#760076</Color>
+            <SolidColorBrush x:Key="ScratchStatusUpdateBrush" Color="{StaticResource ScratchStatusUpdateColor}" />
+
+            <Color x:Key="ScratchSyntaxCommentColor">#888EA6</Color>
+            <SolidColorBrush x:Key="ScratchSyntaxCommentBrush" Color="{StaticResource ScratchSyntaxCommentColor}" />
+
+            <Color x:Key="ScratchSyntaxStringColor">#FF4C7C</Color>
+            <SolidColorBrush x:Key="ScratchSyntaxStringBrush" Color="{StaticResource ScratchSyntaxStringColor}" />
+
+            <Color x:Key="ScratchSyntaxAttributeColor">#29F2CC</Color>
+            <SolidColorBrush x:Key="ScratchSyntaxAttributeBrush" Color="{StaticResource ScratchSyntaxAttributeColor}" />
+
+            <Color x:Key="ScratchSyntaxNumberColor">#FFB24C</Color>
+            <SolidColorBrush x:Key="ScratchSyntaxNumberBrush" Color="{StaticResource ScratchSyntaxNumberColor}" />
+
+            <Color x:Key="ScratchSyntaxExtraColor">#80E2FF</Color>
+            <SolidColorBrush x:Key="ScratchSyntaxExtraBrush" Color="{StaticResource ScratchSyntaxExtraColor}" />
+
+            <Color x:Key="ScratchSyntaxKeywordColor">#9AFF00</Color>
+            <SolidColorBrush x:Key="ScratchSyntaxKeywordBrush" Color="{StaticResource ScratchSyntaxKeywordColor}" />
+
+            <!-- Multi-selection mark backgrounds; opaque and dark so syntax colours stay readable. -->
+            <Color x:Key="ScratchMark0Color">#5A4E16</Color>
+            <SolidColorBrush x:Key="ScratchMark0Brush" Color="{StaticResource ScratchMark0Color}" />
+
+            <Color x:Key="ScratchMark1Color">#1F5130</Color>
+            <SolidColorBrush x:Key="ScratchMark1Brush" Color="{StaticResource ScratchMark1Color}" />
+
+            <Color x:Key="ScratchMark2Color">#145358</Color>
+            <SolidColorBrush x:Key="ScratchMark2Brush" Color="{StaticResource ScratchMark2Color}" />
+
+            <Color x:Key="ScratchMark3Color">#5C2450</Color>
+            <SolidColorBrush x:Key="ScratchMark3Brush" Color="{StaticResource ScratchMark3Color}" />
+
+            <Color x:Key="ScratchMark4Color">#5F3A16</Color>
+            <SolidColorBrush x:Key="ScratchMark4Brush" Color="{StaticResource ScratchMark4Color}" />
+
+            <Color x:Key="ScratchMark5Color">#3F2F6B</Color>
+            <SolidColorBrush x:Key="ScratchMark5Brush" Color="{StaticResource ScratchMark5Color}" />
+
+            <!-- Find highlights; grey and red stay apart from the six mark colours and from the blue accent. -->
+            <Color x:Key="ScratchFindMatchColor">#4A4A52</Color>
+            <SolidColorBrush x:Key="ScratchFindMatchBrush" Color="{StaticResource ScratchFindMatchColor}" />
+
+            <Color x:Key="ScratchFindCurrentColor">#A33636</Color>
+            <SolidColorBrush x:Key="ScratchFindCurrentBrush" Color="{StaticResource ScratchFindCurrentColor}" />
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+</ResourceDictionary>

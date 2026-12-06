@@ -1,0 +1,261 @@
+<Window
+    x:Class="cScratch.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:find="using:cScratch.Find"
+    xmlns:icons="using:cScratch.Icons"
+    xmlns:picker="using:cScratch.Picker"
+    xmlns:shell="using:cScratch.Shell"
+    xmlns:workbench="using:cScratch.Workbench"
+    Title="cScratch">
+
+    <Window.SystemBackdrop>
+        <MicaBackdrop />
+    </Window.SystemBackdrop>
+
+    <!-- Shortcuts are registered on this root in code, because accelerators on items of a closed flyout never fire. -->
+    <Grid x:Name="RootGrid" KeyboardAcceleratorPlacementMode="Hidden">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <TitleBar
+            x:Name="AppTitleBar"
+            Title="cScratch"
+            SizeChanged="OnTitleBarSizeChanged" />
+
+        <!-- No fill and no border, so the title bar's Mica runs on through the command row as it does in Notepad. -->
+        <Grid
+            Grid.Row="1"
+            Height="{StaticResource ScratchToolbarHeight}"
+            Padding="{StaticResource ScratchToolbarPadding}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <Button
+                Width="{StaticResource ScratchToolbarButtonSize}"
+                Height="{StaticResource ScratchToolbarButtonSize}"
+                Padding="0"
+                VerticalAlignment="Center"
+                AutomationProperties.Name="Menu"
+                CornerRadius="{ThemeResource ControlCornerRadius}"
+                Style="{StaticResource SubtleButtonStyle}"
+                ToolTipService.ToolTip="Menu">
+                <FontIcon Glyph="{x:Bind icons:ShellIconGlyphs.MainMenu}" Style="{StaticResource ScratchShellIconStyle}" />
+                <Button.Flyout>
+                    <MenuFlyout Placement="BottomEdgeAlignedLeft">
+                        <MenuFlyoutSubItem Text="File">
+                            <MenuFlyoutItem
+                                Command="{x:Bind ViewModel.ClearCommand}"
+                                KeyboardAcceleratorTextOverride="Ctrl+N"
+                                Text="Clear" />
+                            <MenuFlyoutItem Command="{x:Bind ViewModel.Edit.InsertImageCommand}" Text="Insert image…">
+                                <MenuFlyoutItem.Icon>
+                                    <FontIcon Glyph="{x:Bind icons:ShellIconGlyphs.InsertImage}" Style="{StaticResource ScratchShellIconStyle}" />
+                                </MenuFlyoutItem.Icon>
+                            </MenuFlyoutItem>
+                            <MenuFlyoutSeparator />
+                            <MenuFlyoutItem Command="{x:Bind ViewModel.ExitCommand}" Text="Exit" />
+                        </MenuFlyoutSubItem>
+
+                        <!-- The editor owns these keys, so the items only show them. -->
+                        <MenuFlyoutSubItem Text="Edit">
+                            <MenuFlyoutItem
+                                Command="{x:Bind ViewModel.Edit.UndoCommand}"
+                                KeyboardAcceleratorTextOverride="Ctrl+Z"
+                                Text="Undo">
+                                <MenuFlyoutItem.Icon>
+                                    <FontIcon Glyph="{x:Bind icons:ShellIconGlyphs.Undo}" Style="{StaticResource ScratchShellIconStyle}" />
+                                </MenuFlyoutItem.Icon>
+                            </MenuFlyoutItem>
+                            <MenuFlyoutItem
+                                Command="{x:Bind ViewModel.Edit.RedoCommand}"
+                                KeyboardAcceleratorTextOverride="Ctrl+Y"
+                                Text="Redo">
+                                <MenuFlyoutItem.Icon>
+                                    <FontIcon Glyph="{x:Bind icons:ShellIconGlyphs.Redo}" Style="{StaticResource ScratchShellIconStyle}" />
+                                </MenuFlyoutItem.Icon>
+                            </MenuFlyoutItem>
+                            <MenuFlyoutSeparator />
+                            <MenuFlyoutItem
+                                Command="{x:Bind ViewModel.Edit.CutCommand}"
+                                KeyboardAcceleratorTextOverride="Ctrl+X"
+                                Text="Cut">
+                                <MenuFlyoutItem.Icon>
+                                    <FontIcon Glyph="{x:Bind icons:ShellIconGlyphs.Cut}" Style="{StaticResource ScratchShellIconStyle}" />
+                                </MenuFlyoutItem.Icon>
+                            </MenuFlyoutItem>
+                            <MenuFlyoutItem
+                                Command="{x:Bind ViewModel.Edit.CopyCommand}"
+                                KeyboardAcceleratorTextOverride="Ctrl+C"
+                                Text="Copy">
+                                <MenuFlyoutItem.Icon>
+                                    <FontIcon Glyph="{x:Bind icons:ShellIconGlyphs.Copy}" Style="{StaticResource ScratchShellIconStyle}" />
+                                </MenuFlyoutItem.Icon>
+                            </MenuFlyoutItem>
+                            <MenuFlyoutItem
+                                Command="{x:Bind ViewModel.Edit.PasteCommand}"
+                                KeyboardAcceleratorTextOverride="Ctrl+V"
+                                Text="Paste">
+                                <MenuFlyoutItem.Icon>
+                                    <FontIcon Glyph="{x:Bind icons:ShellIconGlyphs.Paste}" Style="{StaticResource ScratchShellIconStyle}" />
+                                </MenuFlyoutItem.Icon>
+                            </MenuFlyoutItem>
+                            <MenuFlyoutSeparator />
+                            <MenuFlyoutItem
+                                Command="{x:Bind ViewModel.OpenFindCommand}"
+                                KeyboardAcceleratorTextOverride="Ctrl+F"
+                                Text="Find…">
+                                <MenuFlyoutItem.Icon>
+                                    <FontIcon Glyph="{x:Bind icons:ShellIconGlyphs.Search}" Style="{StaticResource ScratchShellIconStyle}" />
+                                </MenuFlyoutItem.Icon>
+                            </MenuFlyoutItem>
+                            <MenuFlyoutSeparator />
+                            <MenuFlyoutItem
+                                Command="{x:Bind ViewModel.Edit.SelectAllCommand}"
+                                KeyboardAcceleratorTextOverride="Ctrl+A"
+                                Text="Select all">
+                                <MenuFlyoutItem.Icon>
+                                    <FontIcon Glyph="{x:Bind icons:ShellIconGlyphs.SelectAll}" Style="{StaticResource ScratchShellIconStyle}" />
+                                </MenuFlyoutItem.Icon>
+                            </MenuFlyoutItem>
+                            <MenuFlyoutItem
+                                Command="{x:Bind ViewModel.Edit.AddSelectionCommand}"
+                                KeyboardAcceleratorTextOverride="Ctrl+D"
+                                Text="Add selection"
+                                ToolTipService.ToolTip="Keeps the current selection so you can make another, or Ctrl+drag">
+                                <MenuFlyoutItem.Icon>
+                                    <FontIcon Glyph="{x:Bind icons:ShellIconGlyphs.AddSelection}" Style="{StaticResource ScratchShellIconStyle}" />
+                                </MenuFlyoutItem.Icon>
+                            </MenuFlyoutItem>
+                        </MenuFlyoutSubItem>
+
+                        <MenuFlyoutSubItem Text="Scripts">
+                            <MenuFlyoutItem
+                                Command="{x:Bind ViewModel.OpenPickerCommand}"
+                                KeyboardAcceleratorTextOverride="{x:Bind ViewModel.Picker.ShortcutText, Mode=OneWay}"
+                                Text="Open command picker">
+                                <MenuFlyoutItem.Icon>
+                                    <FontIcon Glyph="{x:Bind icons:ShellIconGlyphs.Search}" Style="{StaticResource ScratchShellIconStyle}" />
+                                </MenuFlyoutItem.Icon>
+                            </MenuFlyoutItem>
+                            <MenuFlyoutItem
+                                Command="{x:Bind ViewModel.ReExecuteLastScriptCommand}"
+                                KeyboardAcceleratorTextOverride="Ctrl+Shift+B"
+                                Text="Re-run last script" />
+                            <MenuFlyoutItem
+                                Command="{x:Bind ViewModel.ReloadScriptsCommand}"
+                                KeyboardAcceleratorTextOverride="Ctrl+Shift+R"
+                                Text="Reload scripts">
+                                <MenuFlyoutItem.Icon>
+                                    <FontIcon Glyph="{x:Bind icons:ShellIconGlyphs.Refresh}" Style="{StaticResource ScratchShellIconStyle}" />
+                                </MenuFlyoutItem.Icon>
+                            </MenuFlyoutItem>
+                            <MenuFlyoutSeparator />
+                            <MenuFlyoutItem Command="{x:Bind ViewModel.OpenScriptsFolderCommand}" Text="Open scripts folder">
+                                <MenuFlyoutItem.Icon>
+                                    <FontIcon Glyph="{x:Bind icons:ShellIconGlyphs.OpenScriptsFolder}" Style="{StaticResource ScratchShellIconStyle}" />
+                                </MenuFlyoutItem.Icon>
+                            </MenuFlyoutItem>
+                        </MenuFlyoutSubItem>
+
+                        <!-- Filled from the tool catalog in code. -->
+                        <MenuFlyoutSubItem x:Name="ToolsMenu" Text="Tools" />
+
+                        <MenuFlyoutSubItem Text="View">
+                            <MenuFlyoutItem
+                                Command="{x:Bind ViewModel.View.ZoomInCommand}"
+                                KeyboardAcceleratorTextOverride="Ctrl+Plus"
+                                Text="Zoom in">
+                                <MenuFlyoutItem.Icon>
+                                    <FontIcon Glyph="{x:Bind icons:ShellIconGlyphs.ZoomIn}" Style="{StaticResource ScratchShellIconStyle}" />
+                                </MenuFlyoutItem.Icon>
+                            </MenuFlyoutItem>
+                            <MenuFlyoutItem
+                                Command="{x:Bind ViewModel.View.ZoomOutCommand}"
+                                KeyboardAcceleratorTextOverride="Ctrl+Minus"
+                                Text="Zoom out">
+                                <MenuFlyoutItem.Icon>
+                                    <FontIcon Glyph="{x:Bind icons:ShellIconGlyphs.ZoomOut}" Style="{StaticResource ScratchShellIconStyle}" />
+                                </MenuFlyoutItem.Icon>
+                            </MenuFlyoutItem>
+                            <MenuFlyoutItem
+                                Command="{x:Bind ViewModel.View.ResetZoomCommand}"
+                                KeyboardAcceleratorTextOverride="Ctrl+0"
+                                Text="Restore zoom" />
+                            <MenuFlyoutSeparator />
+                            <ToggleMenuFlyoutItem IsChecked="{x:Bind ViewModel.View.ShowLineNumbers, Mode=TwoWay}" Text="Line numbers" />
+                            <ToggleMenuFlyoutItem IsChecked="{x:Bind ViewModel.View.WordWrap, Mode=TwoWay}" Text="Word wrap" />
+                            <ToggleMenuFlyoutItem IsChecked="{x:Bind ViewModel.View.ShowInvisibles, Mode=TwoWay}" Text="Show whitespace and invisible characters" />
+                            <ToggleMenuFlyoutItem
+                                Command="{x:Bind ViewModel.View.ToggleWorkbenchCommand}"
+                                IsChecked="{x:Bind ViewModel.View.IsWorkbenchOpen, Mode=OneWay}"
+                                Text="Workbench" />
+                        </MenuFlyoutSubItem>
+
+                        <MenuFlyoutSeparator />
+                        <MenuFlyoutItem
+                            Command="{x:Bind ViewModel.OpenSettingsCommand}"
+                            KeyboardAcceleratorTextOverride="Ctrl+,"
+                            Text="Settings">
+                            <MenuFlyoutItem.Icon>
+                                <FontIcon Glyph="{x:Bind icons:ShellIconGlyphs.Settings}" Style="{StaticResource ScratchShellIconStyle}" />
+                            </MenuFlyoutItem.Icon>
+                        </MenuFlyoutItem>
+                        <MenuFlyoutItem Command="{x:Bind ViewModel.OpenAboutCommand}" Text="About cScratch">
+                            <MenuFlyoutItem.Icon>
+                                <FontIcon Glyph="{x:Bind icons:ShellIconGlyphs.About}" Style="{StaticResource ScratchShellIconStyle}" />
+                            </MenuFlyoutItem.Icon>
+                        </MenuFlyoutItem>
+                    </MenuFlyout>
+                </Button.Flyout>
+            </Button>
+
+            <ToggleButton
+                Grid.Column="2"
+                Width="{StaticResource ScratchToolbarButtonSize}"
+                Height="{StaticResource ScratchToolbarButtonSize}"
+                Padding="0"
+                VerticalAlignment="Center"
+                AutomationProperties.Name="Workbench"
+                Command="{x:Bind ViewModel.View.ToggleWorkbenchCommand}"
+                CornerRadius="{ThemeResource ControlCornerRadius}"
+                IsChecked="{x:Bind ViewModel.View.IsWorkbenchOpen, Mode=OneWay}"
+                Style="{StaticResource ScratchToolbarToggleButtonStyle}"
+                ToolTipService.ToolTip="Show or hide the workbench">
+                <FontIcon Glyph="{x:Bind icons:ShellIconGlyphs.Workbench}" Style="{StaticResource ScratchShellIconStyle}" />
+            </ToggleButton>
+        </Grid>
+
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <!-- The editor control is made in code, because it takes injected services in its constructor. -->
+            <Grid x:Name="EditorSlot" />
+            <find:FindBarView x:Name="FindBar" ViewModel="{x:Bind ViewModel.Find}" />
+            <workbench:WorkbenchHost Grid.Column="1" Service="{x:Bind ViewModel.View.Workbench}" />
+        </Grid>
+
+        <!-- Covers the toolbar row and the content, so a page like Settings fills the window below the title bar. -->
+        <shell:FullWindowPageHost
+            x:Name="PageHost"
+            Grid.Row="1"
+            Grid.RowSpan="2" />
+
+        <!-- Last, so its smoke and search surface sit above everything else; a full-window page hides it. -->
+        <picker:PickerView
+            x:Name="CommandPicker"
+            Grid.RowSpan="3"
+            OpenCommand="{x:Bind ViewModel.OpenPickerCommand}"
+            ViewModel="{x:Bind ViewModel.Picker}"
+            Visibility="{x:Bind ToPickerVisibility(ViewModel.IsFullWindowPageOpen), Mode=OneWay}" />
+    </Grid>
+</Window>

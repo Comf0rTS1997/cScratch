@@ -1,0 +1,208 @@
+<UserControl
+    x:Class="cScratch.Settings.SettingsPageView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:settings="using:cScratch.Settings">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="ms-appx:///Settings/SettingsResources.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <!-- Stretch with a maximum width keeps the column centred in a wide window. -->
+        <StackPanel
+            MaxWidth="{StaticResource SettingsContentMaxWidth}"
+            Padding="{StaticResource SettingsPagePadding}"
+            HorizontalAlignment="Stretch"
+            Spacing="{StaticResource SettingsSectionSpacing}">
+
+            <StackPanel Spacing="{StaticResource SettingsGroupSpacing}">
+                <TextBlock Style="{StaticResource SettingsGroupHeaderStyle}" Text="Appearance" />
+                <Expander Style="{StaticResource SettingsExpanderStyle}">
+                    <Expander.Header>
+                        <settings:SettingsCard
+                            Title="App theme"
+                            Description="Choose whether cScratch follows Windows or always uses light or dark"
+                            Glyph="&#xE790;"
+                            Style="{StaticResource SettingsCardHeaderStyle}">
+                            <TextBlock
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                Text="{x:Bind ViewModel.SelectedColorSchemeLabel, Mode=OneWay}" />
+                        </settings:SettingsCard>
+                    </Expander.Header>
+
+                    <RadioButtons
+                        AutomationProperties.Name="App theme"
+                        ItemsSource="{x:Bind ViewModel.ColorSchemeOptions}"
+                        SelectedIndex="{x:Bind ViewModel.SelectedColorSchemeIndex, Mode=TwoWay}">
+                        <RadioButtons.ItemTemplate>
+                            <DataTemplate x:DataType="settings:SettingsThemeOption">
+                                <TextBlock Text="{x:Bind Label}" />
+                            </DataTemplate>
+                        </RadioButtons.ItemTemplate>
+                    </RadioButtons>
+                </Expander>
+                <settings:SettingsCard
+                    Title="Remember window layout"
+                    Description="Reopens cScratch with the same window size, position and workbench width. Off by default."
+                    Glyph="&#xE8A7;">
+                    <ToggleSwitch
+                        AutomationProperties.Name="Remember window layout"
+                        IsOn="{x:Bind ViewModel.RememberWindowLayout, Mode=TwoWay}"
+                        Style="{StaticResource SettingsToggleSwitchStyle}" />
+                </settings:SettingsCard>
+            </StackPanel>
+
+            <StackPanel Spacing="{StaticResource SettingsGroupSpacing}">
+                <TextBlock Style="{StaticResource SettingsGroupHeaderStyle}" Text="Command picker" />
+                <settings:SettingsCard
+                    Title="Command picker shortcut"
+                    Description="Select the box, then press the new combination. Esc cancels. Use Ctrl or Alt, or a single function key from F2 to F24."
+                    Glyph="&#xE765;">
+                    <StackPanel Orientation="Horizontal" Spacing="{StaticResource SettingsItemSpacing}">
+                        <!-- A read-only box, because the stock TextBox already gives a focusable field with focus visuals. -->
+                        <TextBox
+                            x:Name="ShortcutBox"
+                            Width="{StaticResource SettingsShortcutBoxWidth}"
+                            AutomationProperties.Name="Command picker shortcut"
+                            GotFocus="OnShortcutGotFocus"
+                            IsReadOnly="True"
+                            IsSpellCheckEnabled="False"
+                            IsTextPredictionEnabled="False"
+                            LostFocus="OnShortcutLostFocus"
+                            PreviewKeyDown="OnShortcutPreviewKeyDown"
+                            ProcessKeyboardAccelerators="OnShortcutProcessKeyboardAccelerators"
+                            Tapped="OnShortcutTapped"
+                            Text="{x:Bind ViewModel.ShortcutBoxText, Mode=OneWay}" />
+                        <Button
+                            x:Name="ResetShortcutButton"
+                            Command="{x:Bind ViewModel.ResetShortcutCommand}"
+                            Content="Reset to default" />
+                    </StackPanel>
+                </settings:SettingsCard>
+                <InfoBar
+                    Title="Can't use this shortcut"
+                    IsClosable="False"
+                    IsOpen="{x:Bind ViewModel.HasShortcutProblem, Mode=OneWay}"
+                    Message="{x:Bind ViewModel.ShortcutProblem, Mode=OneWay}"
+                    Severity="Warning" />
+            </StackPanel>
+
+            <StackPanel Spacing="{StaticResource SettingsGroupSpacing}">
+                <TextBlock Style="{StaticResource SettingsGroupHeaderStyle}" Text="Scripts" />
+                <settings:SettingsCard
+                    Title="Custom scripts folder"
+                    Description="{x:Bind ViewModel.ScriptsFolderText, Mode=OneWay}"
+                    Glyph="&#xE8B7;"
+                    IsDescriptionSelectable="True">
+                    <StackPanel Orientation="Horizontal" Spacing="{StaticResource SettingsItemSpacing}">
+                        <Button Command="{x:Bind ViewModel.BrowseScriptsFolderCommand}" Content="Browse…" />
+                        <Button Command="{x:Bind ViewModel.ClearScriptsFolderCommand}" Content="Clear" />
+                        <Button Command="{x:Bind ViewModel.OpenScriptsFolderCommand}" Content="Open folder" />
+                    </StackPanel>
+                </settings:SettingsCard>
+            </StackPanel>
+
+            <StackPanel Spacing="{StaticResource SettingsGroupSpacing}">
+                <TextBlock Style="{StaticResource SettingsGroupHeaderStyle}" Text="Editor" />
+                <settings:SettingsCard
+                    Title="Font family"
+                    Description="Pick a font or type any installed font name. If it is missing, Cascadia Mono or Consolas is used."
+                    Glyph="&#xE8D2;">
+                    <StackPanel Orientation="Horizontal" Spacing="{StaticResource SettingsItemSpacing}">
+                        <ComboBox
+                            Width="{StaticResource SettingsFontFamilyBoxWidth}"
+                            AutomationProperties.Name="Font family"
+                            IsEditable="True"
+                            ItemsSource="{x:Bind ViewModel.FontFamilyOptions}"
+                            SelectionChanged="OnFontFamilySelectionChanged"
+                            Text="{x:Bind ViewModel.EditorFontFamily, Mode=OneWay}"
+                            TextSubmitted="OnFontFamilyTextSubmitted" />
+                        <Button Command="{x:Bind ViewModel.ResetEditorFontFamilyCommand}" Content="Reset to default" />
+                    </StackPanel>
+                </settings:SettingsCard>
+                <settings:SettingsCard
+                    Title="Font size"
+                    Description="Size of the editor text in points. Zooming scales it further."
+                    Glyph="&#xE8E9;">
+                    <StackPanel Orientation="Horizontal" Spacing="{StaticResource SettingsItemSpacing}">
+                        <NumberBox
+                            Width="{StaticResource SettingsFontSizeBoxWidth}"
+                            AutomationProperties.Name="Font size"
+                            Maximum="{x:Bind ViewModel.MaxFontSize}"
+                            Minimum="{x:Bind ViewModel.MinFontSize}"
+                            SpinButtonPlacementMode="Inline"
+                            Value="{x:Bind ViewModel.EditorFontSize, Mode=TwoWay}" />
+                        <Button Command="{x:Bind ViewModel.ResetEditorFontSizeCommand}" Content="Reset to default" />
+                    </StackPanel>
+                </settings:SettingsCard>
+                <settings:SettingsCard
+                    Title="Tab width"
+                    Description="Width of a tab in spaces of the editor font. Every tab is this wide, wherever it sits."
+                    Glyph="&#xE8AB;">
+                    <StackPanel Orientation="Horizontal" Spacing="{StaticResource SettingsItemSpacing}">
+                        <NumberBox
+                            Width="{StaticResource SettingsTabWidthBoxWidth}"
+                            AutomationProperties.Name="Tab width"
+                            Maximum="{x:Bind ViewModel.MaxTabWidth}"
+                            Minimum="{x:Bind ViewModel.MinTabWidth}"
+                            SpinButtonPlacementMode="Inline"
+                            Value="{x:Bind ViewModel.TabWidth, Mode=TwoWay}" />
+                        <Button Command="{x:Bind ViewModel.ResetTabWidthCommand}" Content="Reset to default" />
+                    </StackPanel>
+                </settings:SettingsCard>
+                <settings:SettingsCard
+                    Title="Align tabs to tab stops"
+                    Description="A tab moves to the next tab stop, one every tab width, like in a word processor, so spaces before a tab shorten it. Off by default."
+                    Glyph="&#xE8E4;">
+                    <ToggleSwitch
+                        AutomationProperties.Name="Align tabs to tab stops"
+                        IsOn="{x:Bind ViewModel.AlignTabsToTabStops, Mode=TwoWay}"
+                        Style="{StaticResource SettingsToggleSwitchStyle}" />
+                </settings:SettingsCard>
+                <settings:SettingsCard
+                    Title="Show line numbers"
+                    Description="Show the line number beside each line of the editor"
+                    Glyph="&#xE8FD;">
+                    <ToggleSwitch
+                        AutomationProperties.Name="Show line numbers"
+                        IsOn="{x:Bind ViewModel.ShowLineNumbers, Mode=TwoWay}"
+                        Style="{StaticResource SettingsToggleSwitchStyle}" />
+                </settings:SettingsCard>
+            </StackPanel>
+
+            <StackPanel Spacing="{StaticResource SettingsGroupSpacing}">
+                <TextBlock Style="{StaticResource SettingsGroupHeaderStyle}" Text="Privacy" />
+                <settings:SettingsCard
+                    Title="Save diagnostic logs"
+                    Description="Saves error details to a log file on this computer so problems can be investigated. Off by default."
+                    Glyph="&#xE9D9;">
+                    <ToggleSwitch
+                        AutomationProperties.Name="Save diagnostic logs"
+                        IsOn="{x:Bind ViewModel.SaveDiagnosticLogs, Mode=TwoWay}"
+                        Style="{StaticResource SettingsToggleSwitchStyle}" />
+                </settings:SettingsCard>
+                <settings:SettingsCard
+                    Title="Delete saved logs"
+                    Description="{x:Bind ViewModel.DeleteLogsDescription, Mode=OneWay}"
+                    Glyph="&#xE74D;">
+                    <Button Command="{x:Bind ViewModel.DeleteSavedLogsCommand}" Content="Delete logs" />
+                </settings:SettingsCard>
+            </StackPanel>
+
+            <StackPanel Spacing="{StaticResource SettingsGroupSpacing}">
+                <TextBlock Style="{StaticResource SettingsGroupHeaderStyle}" Text="About" />
+                <settings:SettingsCard
+                    Title="About cScratch"
+                    Description="Version, privacy and licenses"
+                    Glyph="&#xE946;">
+                    <Button Command="{x:Bind ViewModel.OpenAboutCommand}" Content="About" />
+                </settings:SettingsCard>
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

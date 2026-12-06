@@ -1,0 +1,54 @@
+<!-- cScratch — amber pencil scribbling on a scratch pad -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="sc-paper" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#E9EDF3"/>
+    </linearGradient>
+    <linearGradient id="sc-fold" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="#E6EBF1"/>
+      <stop offset="1" stop-color="#C3CCD8"/>
+    </linearGradient>
+    <linearGradient id="sc-ink" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="#5A6677"/>
+      <stop offset="1" stop-color="#2E3744"/>
+    </linearGradient>
+    <linearGradient id="sc-amber" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="#FFD34D"/>
+      <stop offset="1" stop-color="#F08C0A"/>
+    </linearGradient>
+    <filter id="sc-shBase" x="-30%" y="-30%" width="160%" height="170%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="5" result="k"/><feOffset in="k" dy="4" result="ko"/>
+      <feComponentTransfer in="ko" result="ks"><feFuncA type="linear" slope="0.20"/></feComponentTransfer>
+      <feGaussianBlur in="SourceAlpha" stdDeviation="1" result="a"/><feOffset in="a" dy="1" result="ao"/>
+      <feComponentTransfer in="ao" result="as"><feFuncA type="linear" slope="0.14"/></feComponentTransfer>
+      <feMerge><feMergeNode in="ks"/><feMergeNode in="as"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="sc-shHero" x="-30%" y="-30%" width="160%" height="170%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="7" result="k"/><feOffset in="k" dy="6" result="ko"/>
+      <feComponentTransfer in="ko" result="ks"><feFuncA type="linear" slope="0.28"/></feComponentTransfer>
+      <feGaussianBlur in="SourceAlpha" stdDeviation="1.2" result="a"/><feOffset in="a" dy="1" result="ao"/>
+      <feComponentTransfer in="ao" result="as"><feFuncA type="linear" slope="0.18"/></feComponentTransfer>
+      <feMerge><feMergeNode in="ks"/><feMergeNode in="as"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <g id="sc-base" filter="url(#sc-shBase)">
+    <rect x="46" y="40" width="132" height="188" rx="24" fill="url(#sc-fold)" stroke="#0B2140" stroke-opacity="0.16" stroke-width="2.5"/>
+    <rect x="38" y="32" width="132" height="188" rx="24" fill="url(#sc-fold)" stroke="#0B2140" stroke-opacity="0.16" stroke-width="2.5"/>
+    <rect x="30" y="24" width="132" height="188" rx="24" fill="url(#sc-paper)" stroke="#0B2140" stroke-opacity="0.16" stroke-width="2.5"/>
+    <rect x="46" y="96" width="84" height="20" rx="10" fill="#FFEBB0"/>
+    <rect x="46" y="126" width="78" height="20" rx="10" fill="#E6DEFF"/>
+    <rect x="54" y="40" width="84" height="12" rx="6" fill="#C7D0DC"/>
+    <rect x="54" y="70" width="64" height="12" rx="6" fill="#C7D0DC"/>
+    <rect x="54" y="100" width="68" height="12" rx="6" fill="#C7D0DC"/>
+    <rect x="54" y="130" width="62" height="12" rx="6" fill="#C7D0DC"/>
+    <path d="M54,180C58,160 70,158 74,172C78,186 90,190 96,176C100,166 108,166 110,176C112,186 116,194 120,198" fill="none" stroke="url(#sc-ink)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g id="sc-hero" filter="url(#sc-shHero)">
+    <path d="M195.7,89.8L202.7,82.7A10,10 0 0 1 216.9,82.7L235.3,101.1A10,10 0 0 1 235.3,115.3L228.2,122.3Z" fill="#FF9268"/>
+    <path d="M137.7,147.8L185.8,99.7L218.3,132.2L170.2,180.3Z" fill="url(#sc-amber)"/>
+    <path d="M184.3,101.1L197.1,88.4L229.6,120.9L216.9,133.7Z" fill="url(#sc-fold)"/>
+    <path d="M120,198L137.7,147.8L170.2,180.3Z" fill="url(#sc-fold)"/>
+    <path d="M120,198L125.9,181.3L136.7,192.1Z" fill="url(#sc-ink)" stroke="url(#sc-ink)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

@@ -1,0 +1,61 @@
+<UserControl
+    x:Class="cScratch.Tools.ColorPickViewportView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:tools="using:cScratch.Tools"
+    IsTabStop="True"
+    KeyDown="OnKeyDown"
+    KeyUp="OnKeyUp"
+    Loaded="OnLoaded"
+    LostFocus="OnLostFocus"
+    Unloaded="OnUnloaded"
+    UseSystemFocusVisuals="True">
+
+    <!-- The scroll bars sit in their own cells beside the surface, which spans all four, so showing one never resizes the image area. -->
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <tools:ColorPickSurface
+            x:Name="Surface"
+            Grid.RowSpan="2"
+            Grid.ColumnSpan="2"
+            AutomationProperties.Name="Image pixels"
+            Background="Transparent"
+            PointerCaptureLost="OnPointerCaptureLost"
+            PointerExited="OnPointerExited"
+            PointerMoved="OnPointerMoved"
+            PointerPressed="OnPointerPressed"
+            PointerReleased="OnPointerReleased"
+            PointerWheelChanged="OnPointerWheelChanged"
+            SizeChanged="OnSurfaceSizeChanged">
+            <Image
+                x:Name="FrameImage"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Top"
+                IsHitTestVisible="False"
+                Stretch="Fill" />
+        </tools:ColorPickSurface>
+
+        <ScrollBar
+            x:Name="VerticalBar"
+            Grid.Column="1"
+            IndicatorMode="MouseIndicator"
+            Orientation="Vertical"
+            Scroll="OnVerticalScroll"
+            Visibility="Collapsed" />
+        <ScrollBar
+            x:Name="HorizontalBar"
+            Grid.Row="1"
+            IndicatorMode="MouseIndicator"
+            Orientation="Horizontal"
+            Scroll="OnHorizontalScroll"
+            Visibility="Collapsed" />
+    </Grid>
+</UserControl>

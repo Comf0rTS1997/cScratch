@@ -1,0 +1,351 @@
+<UserControl
+    x:Class="cScratch.Tools.CipherPageView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <StackPanel Spacing="{StaticResource ScratchToolSectionSpacing}">
+        <TextBlock Style="{StaticResource ToolHintTextBlockStyle}" Text="{x:Bind ViewModel.TargetDescription, Mode=OneWay}" />
+
+        <!-- Cipher choice -->
+        <ComboBox
+            HorizontalAlignment="Stretch"
+            Header="Type"
+            ItemsSource="{x:Bind ViewModel.KindNames}"
+            SelectedIndex="{x:Bind ViewModel.SelectedKindIndex, Mode=TwoWay}" />
+        <ComboBox
+            HorizontalAlignment="Stretch"
+            Header="Cipher"
+            ItemsSource="{x:Bind ViewModel.CipherNames, Mode=OneWay}"
+            SelectedIndex="{x:Bind ViewModel.SelectedCipherIndex, Mode=TwoWay}" />
+
+        <InfoBar
+            Title="{x:Bind ViewModel.SecurityTitle, Mode=OneWay}"
+            IsClosable="False"
+            IsOpen="{x:Bind ViewModel.HasSecurityNote, Mode=OneWay}"
+            Message="{x:Bind ViewModel.SecurityNote, Mode=OneWay}"
+            Severity="{x:Bind ToSeverity(ViewModel.IsInsecure), Mode=OneWay}"
+            Visibility="{x:Bind ViewModel.HasSecurityNote, Mode=OneWay}" />
+
+        <!-- Settings with sensible defaults; what the cipher needs to run stays outside the group. -->
+        <Expander
+            HorizontalAlignment="Stretch"
+            HorizontalContentAlignment="Stretch"
+            Header="Options"
+            Visibility="{x:Bind ViewModel.ShowOptions, Mode=OneWay}">
+            <StackPanel Spacing="{StaticResource ScratchToolItemSpacing}">
+                <ComboBox
+                    HorizontalAlignment="Stretch"
+                    Header="Mode"
+                    ItemsSource="{x:Bind ViewModel.ModeNames, Mode=OneWay}"
+                    SelectedIndex="{x:Bind ViewModel.SelectedModeIndex, Mode=TwoWay}"
+                    Visibility="{x:Bind ViewModel.ShowMode, Mode=OneWay}" />
+                <ComboBox
+                    HorizontalAlignment="Stretch"
+                    Header="Padding"
+                    ItemsSource="{x:Bind ViewModel.PaddingNames, Mode=OneWay}"
+                    SelectedIndex="{x:Bind ViewModel.SelectedPaddingIndex, Mode=TwoWay}"
+                    Visibility="{x:Bind ViewModel.ShowPadding, Mode=OneWay}" />
+                <ComboBox
+                    HorizontalAlignment="Stretch"
+                    Header="Tag size"
+                    ItemsSource="{x:Bind ViewModel.TagSizeNames, Mode=OneWay}"
+                    SelectedIndex="{x:Bind ViewModel.SelectedTagSizeIndex, Mode=TwoWay}"
+                    Visibility="{x:Bind ViewModel.ShowTagSize, Mode=OneWay}" />
+                <StackPanel Spacing="{StaticResource ScratchToolItemSpacing}" Visibility="{x:Bind ViewModel.ShowDerivedKeySize, Mode=OneWay}">
+                    <NumberBox
+                        HorizontalAlignment="Stretch"
+                        Header="Derived key size (bytes)"
+                        SpinButtonPlacementMode="Inline"
+                        Value="{x:Bind ViewModel.DerivedKeySize, Mode=TwoWay}" />
+                    <TextBlock Style="{StaticResource ToolHintTextBlockStyle}" Text="{x:Bind ViewModel.KeySizeHint, Mode=OneWay}" />
+                </StackPanel>
+                <Grid ColumnSpacing="{StaticResource ScratchToolItemSpacing}" Visibility="{x:Bind ViewModel.ShowByteEncodings, Mode=OneWay}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <ComboBox
+                        HorizontalAlignment="Stretch"
+                        Header="Plaintext encoding"
+                        ItemsSource="{x:Bind ViewModel.EncodingNames}"
+                        SelectedIndex="{x:Bind ViewModel.SelectedPlaintextEncodingIndex, Mode=TwoWay}" />
+                    <ComboBox
+                        Grid.Column="1"
+                        HorizontalAlignment="Stretch"
+                        Header="Ciphertext format"
+                        ItemsSource="{x:Bind ViewModel.FormatNames}"
+                        SelectedIndex="{x:Bind ViewModel.SelectedCiphertextFormatIndex, Mode=TwoWay}" />
+                </Grid>
+                <StackPanel Spacing="{StaticResource ScratchToolItemSpacing}" Visibility="{x:Bind ViewModel.ShowLayout, Mode=OneWay}">
+                    <ComboBox
+                        HorizontalAlignment="Stretch"
+                        Header="Output layout"
+                        ItemsSource="{x:Bind ViewModel.LayoutNames}"
+                        SelectedIndex="{x:Bind ViewModel.SelectedLayoutIndex, Mode=TwoWay}" />
+                    <TextBlock Style="{StaticResource ToolHintTextBlockStyle}" Text="{x:Bind ViewModel.LayoutDescription, Mode=OneWay}" />
+                </StackPanel>
+            </StackPanel>
+        </Expander>
+
+        <!-- Key -->
+        <RadioButtons
+            Header="Key source"
+            ItemsSource="{x:Bind ViewModel.KeySourceNames}"
+            MaxColumns="2"
+            SelectedIndex="{x:Bind ViewModel.SelectedKeySourceIndex, Mode=TwoWay}"
+            Visibility="{x:Bind ViewModel.ShowKeySourceChoice, Mode=OneWay}" />
+
+        <StackPanel Spacing="{StaticResource ScratchToolItemSpacing}" Visibility="{x:Bind ViewModel.UsesPassphrase, Mode=OneWay}">
+            <PasswordBox
+                Header="Passphrase"
+                Password="{x:Bind ViewModel.Passphrase, Mode=TwoWay}"
+                PasswordRevealMode="Peek" />
+
+            <Expander
+                HorizontalAlignment="Stretch"
+                HorizontalContentAlignment="Stretch"
+                Header="Advanced: key derivation and salt">
+                <StackPanel Spacing="{StaticResource ScratchToolItemSpacing}">
+                    <ComboBox
+                        HorizontalAlignment="Stretch"
+                        Header="Key derivation function"
+                        ItemsSource="{x:Bind ViewModel.KdfNames}"
+                        SelectedIndex="{x:Bind ViewModel.SelectedKdfIndex, Mode=TwoWay}" />
+                    <NumberBox
+                        HorizontalAlignment="Stretch"
+                        Header="Iterations"
+                        SpinButtonPlacementMode="Compact"
+                        Value="{x:Bind ViewModel.Pbkdf2Iterations, Mode=TwoWay}"
+                        Visibility="{x:Bind ViewModel.ShowPbkdf2, Mode=OneWay}" />
+                    <StackPanel Spacing="{StaticResource ScratchToolItemSpacing}" Visibility="{x:Bind ViewModel.ShowScrypt, Mode=OneWay}">
+                        <NumberBox
+                            HorizontalAlignment="Stretch"
+                            Header="Cost (N)"
+                            SpinButtonPlacementMode="Compact"
+                            Value="{x:Bind ViewModel.ScryptCost, Mode=TwoWay}" />
+                        <NumberBox
+                            HorizontalAlignment="Stretch"
+                            Header="Block size (r)"
+                            SpinButtonPlacementMode="Compact"
+                            Value="{x:Bind ViewModel.ScryptBlockSize, Mode=TwoWay}" />
+                        <NumberBox
+                            HorizontalAlignment="Stretch"
+                            Header="Parallelism (p)"
+                            SpinButtonPlacementMode="Compact"
+                            Value="{x:Bind ViewModel.ScryptParallelism, Mode=TwoWay}" />
+                    </StackPanel>
+                    <StackPanel Spacing="{StaticResource ScratchToolItemSpacing}" Visibility="{x:Bind ViewModel.ShowArgon2, Mode=OneWay}">
+                        <NumberBox
+                            HorizontalAlignment="Stretch"
+                            Header="Iterations"
+                            SpinButtonPlacementMode="Compact"
+                            Value="{x:Bind ViewModel.Argon2Iterations, Mode=TwoWay}" />
+                        <NumberBox
+                            HorizontalAlignment="Stretch"
+                            Header="Memory (KiB)"
+                            SpinButtonPlacementMode="Compact"
+                            Value="{x:Bind ViewModel.Argon2MemoryKiB, Mode=TwoWay}" />
+                        <NumberBox
+                            HorizontalAlignment="Stretch"
+                            Header="Parallelism"
+                            SpinButtonPlacementMode="Compact"
+                            Value="{x:Bind ViewModel.Argon2Parallelism, Mode=TwoWay}" />
+                    </StackPanel>
+                    <NumberBox
+                        HorizontalAlignment="Stretch"
+                        Header="Salt size (bytes)"
+                        SpinButtonPlacementMode="Compact"
+                        Value="{x:Bind ViewModel.SaltSize, Mode=TwoWay}" />
+                    <Grid ColumnSpacing="{StaticResource ScratchToolItemSpacing}" RowSpacing="{StaticResource ScratchToolItemSpacing}">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <TextBox
+                            Grid.ColumnSpan="2"
+                            Header="Salt"
+                            Style="{StaticResource ToolMonospaceTextBoxStyle}"
+                            Text="{x:Bind ViewModel.Salt, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                        <ComboBox
+                            Grid.Row="1"
+                            HorizontalAlignment="Stretch"
+                            Header="Encoding"
+                            ItemsSource="{x:Bind ViewModel.EncodingNames}"
+                            SelectedIndex="{x:Bind ViewModel.SelectedSaltEncodingIndex, Mode=TwoWay}" />
+                        <Button
+                            Grid.Row="1"
+                            Grid.Column="1"
+                            VerticalAlignment="Bottom"
+                            Command="{x:Bind ViewModel.GenerateSaltCommand}"
+                            Content="Generate" />
+                    </Grid>
+                    <TextBlock Style="{StaticResource ToolHintTextBlockStyle}" Text="{x:Bind ViewModel.SaltHint, Mode=OneWay}" />
+                </StackPanel>
+            </Expander>
+        </StackPanel>
+
+        <StackPanel Spacing="{StaticResource ScratchToolItemSpacing}" Visibility="{x:Bind ViewModel.UsesRawKey, Mode=OneWay}">
+            <Grid ColumnSpacing="{StaticResource ScratchToolItemSpacing}" RowSpacing="{StaticResource ScratchToolItemSpacing}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <TextBox
+                    Grid.ColumnSpan="2"
+                    Header="Key"
+                    Style="{StaticResource ToolMonospaceTextBoxStyle}"
+                    Text="{x:Bind ViewModel.Key, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                <ComboBox
+                    Grid.Row="1"
+                    HorizontalAlignment="Stretch"
+                    Header="Encoding"
+                    ItemsSource="{x:Bind ViewModel.EncodingNames}"
+                    SelectedIndex="{x:Bind ViewModel.SelectedKeyEncodingIndex, Mode=TwoWay}" />
+                <Button
+                    Grid.Row="1"
+                    Grid.Column="1"
+                    VerticalAlignment="Bottom"
+                    Command="{x:Bind ViewModel.GenerateKeyCommand}"
+                    Content="Generate" />
+            </Grid>
+            <TextBlock Style="{StaticResource ToolHintTextBlockStyle}" Text="{x:Bind ViewModel.KeySizeHint, Mode=OneWay}" />
+        </StackPanel>
+
+        <StackPanel Spacing="{StaticResource ScratchToolItemSpacing}" Visibility="{x:Bind ViewModel.ShowIv, Mode=OneWay}">
+            <Grid ColumnSpacing="{StaticResource ScratchToolItemSpacing}" RowSpacing="{StaticResource ScratchToolItemSpacing}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <TextBox
+                    Grid.ColumnSpan="2"
+                    Header="{x:Bind ViewModel.IvHeader, Mode=OneWay}"
+                    Style="{StaticResource ToolMonospaceTextBoxStyle}"
+                    Text="{x:Bind ViewModel.Iv, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                <ComboBox
+                    Grid.Row="1"
+                    HorizontalAlignment="Stretch"
+                    Header="Encoding"
+                    ItemsSource="{x:Bind ViewModel.EncodingNames}"
+                    SelectedIndex="{x:Bind ViewModel.SelectedIvEncodingIndex, Mode=TwoWay}" />
+                <Button
+                    Grid.Row="1"
+                    Grid.Column="1"
+                    VerticalAlignment="Bottom"
+                    Command="{x:Bind ViewModel.GenerateIvCommand}"
+                    Content="Generate" />
+            </Grid>
+            <TextBlock Style="{StaticResource ToolHintTextBlockStyle}" Text="{x:Bind ViewModel.IvHint, Mode=OneWay}" />
+        </StackPanel>
+
+        <StackPanel Spacing="{StaticResource ScratchToolItemSpacing}" Visibility="{x:Bind ViewModel.ShowAssociatedData, Mode=OneWay}">
+            <TextBox
+                Header="Associated data (optional, authenticated but not encrypted)"
+                IsSpellCheckEnabled="False"
+                IsTextPredictionEnabled="False"
+                Text="{x:Bind ViewModel.AssociatedData, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+            <ComboBox
+                HorizontalAlignment="Stretch"
+                Header="Associated data encoding"
+                ItemsSource="{x:Bind ViewModel.EncodingNames}"
+                SelectedIndex="{x:Bind ViewModel.SelectedAssociatedDataEncodingIndex, Mode=TwoWay}" />
+        </StackPanel>
+
+        <NumberBox
+            HorizontalAlignment="Stretch"
+            Header="Shift"
+            SpinButtonPlacementMode="Inline"
+            Value="{x:Bind ViewModel.Shift, Mode=TwoWay}"
+            Visibility="{x:Bind ViewModel.ShowShift, Mode=OneWay}" />
+
+        <TextBox
+            Header="Keyword (letters A to Z)"
+            IsSpellCheckEnabled="False"
+            IsTextPredictionEnabled="False"
+            Text="{x:Bind ViewModel.Keyword, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+            Visibility="{x:Bind ViewModel.ShowKeyword, Mode=OneWay}" />
+
+        <StackPanel Spacing="{StaticResource ScratchToolItemSpacing}" Visibility="{x:Bind ViewModel.ShowRsaKeys, Mode=OneWay}">
+            <TextBox
+                Header="Public key (PEM), used to encrypt"
+                Style="{StaticResource ToolMultilineTextBoxStyle}"
+                Text="{x:Bind ViewModel.PublicKeyPem, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+            <TextBox
+                Header="Private key (PEM), used to decrypt"
+                Style="{StaticResource ToolMultilineTextBoxStyle}"
+                Text="{x:Bind ViewModel.PrivateKeyPem, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+            <ComboBox
+                HorizontalAlignment="Stretch"
+                AutomationProperties.Name="RSA key size"
+                ItemsSource="{x:Bind ViewModel.RsaKeySizeNames}"
+                SelectedIndex="{x:Bind ViewModel.SelectedRsaKeySizeIndex, Mode=TwoWay}" />
+            <Button Command="{x:Bind ViewModel.GenerateKeyPairCommand}" Content="Generate key pair" />
+        </StackPanel>
+
+        <!-- Run, status and result -->
+        <StackPanel Orientation="Horizontal" Spacing="{StaticResource ScratchToolItemSpacing}">
+            <Button
+                Command="{x:Bind ViewModel.RunCommand}"
+                Content="{x:Bind ViewModel.RunText, Mode=OneWay}"
+                IsEnabled="{x:Bind ViewModel.CanRun, Mode=OneWay}"
+                Style="{StaticResource AccentButtonStyle}" />
+            <ProgressRing
+                VerticalAlignment="Center"
+                IsActive="{x:Bind ViewModel.IsBusy, Mode=OneWay}"
+                Visibility="{x:Bind ViewModel.IsBusy, Mode=OneWay}" />
+        </StackPanel>
+
+        <InfoBar
+            Title="Before you continue"
+            IsClosable="False"
+            IsOpen="{x:Bind ViewModel.HasProblems, Mode=OneWay}"
+            Message="{x:Bind ViewModel.Problems, Mode=OneWay}"
+            Severity="Informational"
+            Visibility="{x:Bind ViewModel.HasProblems, Mode=OneWay}" />
+
+        <InfoBar
+            Title="That didn't work"
+            IsClosable="False"
+            IsOpen="{x:Bind ViewModel.HasError, Mode=OneWay}"
+            Message="{x:Bind ViewModel.ErrorMessage, Mode=OneWay}"
+            Severity="Error"
+            Visibility="{x:Bind ViewModel.HasError, Mode=OneWay}" />
+
+        <TextBox
+            Height="{StaticResource ScratchToolOutputHeight}"
+            AcceptsReturn="True"
+            Header="Result"
+            IsReadOnly="True"
+            ScrollViewer.VerticalScrollBarVisibility="Auto"
+            Style="{StaticResource ToolMonospaceTextBoxStyle}"
+            Text="{x:Bind ViewModel.OutputPreview, Mode=OneWay}"
+            TextWrapping="Wrap" />
+
+        <TextBlock
+            Style="{StaticResource ToolHintTextBlockStyle}"
+            Text="{x:Bind ViewModel.OutputNote, Mode=OneWay}"
+            Visibility="{x:Bind ViewModel.HasOutputNote, Mode=OneWay}" />
+
+        <TextBlock
+            Style="{StaticResource ToolHintTextBlockStyle}"
+            Text="{x:Bind ViewModel.OutputSourceText, Mode=OneWay}"
+            Visibility="{x:Bind ViewModel.HasOutput, Mode=OneWay}" />
+
+        <StackPanel Orientation="Horizontal" Spacing="{StaticResource ScratchToolItemSpacing}">
+            <Button Command="{x:Bind ViewModel.ReplaceInEditorCommand}" Content="Replace in editor" />
+            <Button Command="{x:Bind ViewModel.CopyOutputCommand}" Content="Copy" />
+        </StackPanel>
+    </StackPanel>
+</UserControl>

@@ -1,0 +1,67 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
+    <RootNamespace>cScratch</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\AppIcon.ico</ApplicationIcon>
+    <Platforms>x64;ARM64</Platforms>
+    <RuntimeIdentifiers>win-x64;win-arm64</RuntimeIdentifiers>
+    <UseWinUI>true</UseWinUI>
+    <EnableMsixTooling>true</EnableMsixTooling>
+    <WindowsPackageType>None</WindowsPackageType>
+    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+  </PropertyGroup>
+
+  <!-- Offline hardening; see docs/privacy.md. -->
+  <PropertyGroup>
+    <!-- The Deployment Manager only checks for Store-delivered runtime updates, which a self-contained app never uses. -->
+    <WindowsAppSdkDeploymentManagerInitialize>false</WindowsAppSdkDeploymentManagerInitialize>
+    <EventSourceSupport>false</EventSourceSupport>
+    <XmlResolverIsNetworkingEnabledByDefault>false</XmlResolverIsNetworkingEnabledByDefault>
+    <HttpActivityPropagationSupport>false</HttpActivityPropagationSupport>
+  </PropertyGroup>
+
+  <!-- A plain solution build passes no platform or RID, so pick one that matches the requested platform. -->
+  <PropertyGroup>
+    <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == '' and '$(Platform)' == 'ARM64'">win-arm64</RuntimeIdentifier>
+    <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == ''">win-x64</RuntimeIdentifier>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.13" />
+    <PackageReference Include="Microsoft.Graphics.Win2D" Version="1.4.0" />
+    <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.28000.2957" />
+    <!-- WinUI alone instead of the Microsoft.WindowsAppSDK metapackage, which also ships the AI, ML (ONNX Runtime), Widgets and Search runtimes. -->
+    <PackageReference Include="Microsoft.WindowsAppSDK.WinUI" Version="2.6.5" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\cScratch.Core\cScratch.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="Assets\AppIcon.ico" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Assets\*.png" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Scripts\**\*" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <!-- RestartAgent.exe only serves AppInstance.Restart, which cScratch never calls, so it is not shipped. -->
+  <Target Name="RemoveUnusedRestartAgentFromOutput" AfterTargets="Build">
+    <Delete Files="$(OutDir)RestartAgent.exe;$(OutDir)RestartAgent.pdb" />
+  </Target>
+
+  <Target Name="RemoveUnusedRestartAgentFromPublish" AfterTargets="Publish">
+    <Delete Files="$(PublishDir)RestartAgent.exe;$(PublishDir)RestartAgent.pdb" />
+  </Target>
+
+  <!-- The About page reads the notices from the assembly so they can never be missing at run time. -->
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\THIRD-PARTY-NOTICES.md" LogicalName="cScratch.About.ThirdPartyNotices.md" />
+    <EmbeddedResource Include="..\..\LICENSE" LogicalName="cScratch.About.License.txt" />
+  </ItemGroup>
+
+</Project>

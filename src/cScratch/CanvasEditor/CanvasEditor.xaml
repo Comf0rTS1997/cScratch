@@ -1,0 +1,98 @@
+<UserControl
+    x:Class="cScratch.Editor.CanvasEditor"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:canvas="using:Microsoft.Graphics.Canvas.UI.Xaml"
+    ActualThemeChanged="OnActualThemeChanged"
+    GotFocus="OnRootGotFocus"
+    IsTabStop="False"
+    Loaded="OnLoaded"
+    PreviewKeyDown="OnPreviewKeyDown"
+    Unloaded="OnUnloaded">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="ms-appx:///CanvasEditor/CanvasEditorResources.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <Grid x:Name="EditorRoot" Background="{ThemeResource LayerFillColorDefaultBrush}">
+        <!-- Everything the editor shows is drawn on this surface; the scroll bars overlay it, so showing or hiding them never changes the text width. -->
+        <canvas:CanvasControl
+            x:Name="Surface"
+            Draw="OnSurfaceDraw"
+            IsTabStop="False"
+            PointerCanceled="OnSurfacePointerCanceled"
+            PointerCaptureLost="OnSurfacePointerCaptureLost"
+            PointerMoved="OnSurfacePointerMoved"
+            PointerPressed="OnSurfacePointerPressed"
+            PointerReleased="OnSurfacePointerReleased"
+            PointerWheelChanged="OnSurfacePointerWheelChanged"
+            SizeChanged="OnSurfaceSizeChanged" />
+
+        <!-- The keyboard focus lives on this invisible TextBox, so Windows delivers typing, IME composition and the touch keyboard to it; the editor moves it to the caret. -->
+        <Canvas>
+            <TextBox
+                x:Name="InputSink"
+                Width="{StaticResource CanvasEditorInputSinkSize}"
+                Height="{StaticResource CanvasEditorInputSinkSize}"
+                MinWidth="0"
+                MinHeight="0"
+                Padding="0"
+                AutomationProperties.AccessibilityView="Raw"
+                Background="Transparent"
+                BorderThickness="0"
+                ContextFlyout="{x:Null}"
+                FocusVisualPrimaryThickness="0"
+                FocusVisualSecondaryThickness="0"
+                GotFocus="OnGotFocus"
+                IsHitTestVisible="False"
+                IsSpellCheckEnabled="False"
+                IsTextPredictionEnabled="False"
+                LostFocus="OnLostFocus"
+                Opacity="0"
+                SelectionFlyout="{x:Null}" />
+        </Canvas>
+
+        <ScrollBar
+            x:Name="VerticalBar"
+            HorizontalAlignment="Right"
+            IsTabStop="False"
+            Orientation="Vertical"
+            ValueChanged="OnVerticalBarValueChanged"
+            Visibility="Collapsed" />
+
+        <ScrollBar
+            x:Name="HorizontalBar"
+            VerticalAlignment="Bottom"
+            IsTabStop="False"
+            Orientation="Horizontal"
+            ValueChanged="OnHorizontalBarValueChanged"
+            Visibility="Collapsed" />
+
+        <!-- Colours are read from these hidden swatches, so the drawing follows the theme, high contrast included, through ordinary theme resources. -->
+        <Grid x:Name="Swatches" Visibility="Collapsed">
+            <Border x:Name="BodySwatch" Background="{ThemeResource TextFillColorPrimaryBrush}" />
+            <Border x:Name="SelectionSwatch" Background="{ThemeResource AccentFillColorSelectedTextBackgroundBrush}" />
+            <Border x:Name="SelectionTextSwatch" Background="{ThemeResource CanvasEditorSelectionTextBrush}" />
+            <Border x:Name="GutterBackgroundSwatch" Background="{ThemeResource SubtleFillColorSecondaryBrush}" />
+            <Border x:Name="GutterTextSwatch" Background="{ThemeResource TextFillColorTertiaryBrush}" />
+            <Border x:Name="GutterSeparatorSwatch" Background="{ThemeResource DividerStrokeColorDefaultBrush}" />
+            <Border x:Name="AccentSwatch" Background="{ThemeResource AccentFillColorDefaultBrush}" />
+            <Border x:Name="FindMatchSwatch" Background="{ThemeResource ScratchFindMatchBrush}" />
+            <Border x:Name="FindCurrentSwatch" Background="{ThemeResource ScratchFindCurrentBrush}" />
+            <Border x:Name="InvisibleSpaceSwatch" Background="{ThemeResource CanvasEditorInvisibleSpaceBrush}" />
+            <Border x:Name="InvisibleUnusualSwatch" Background="{ThemeResource CanvasEditorInvisibleUnusualBrush}" />
+            <Border x:Name="InvisibleCharSwatch" Background="{ThemeResource CanvasEditorInvisibleCharBrush}" />
+            <Border x:Name="InvisibleCharBoxSwatch" Background="{ThemeResource CanvasEditorInvisibleCharBoxBrush}" />
+            <Border x:Name="Mark0Swatch" Background="{ThemeResource ScratchMark0Brush}" />
+            <Border x:Name="Mark1Swatch" Background="{ThemeResource ScratchMark1Brush}" />
+            <Border x:Name="Mark2Swatch" Background="{ThemeResource ScratchMark2Brush}" />
+            <Border x:Name="Mark3Swatch" Background="{ThemeResource ScratchMark3Brush}" />
+            <Border x:Name="Mark4Swatch" Background="{ThemeResource ScratchMark4Brush}" />
+            <Border x:Name="Mark5Swatch" Background="{ThemeResource ScratchMark5Brush}" />
+        </Grid>
+    </Grid>
+</UserControl>

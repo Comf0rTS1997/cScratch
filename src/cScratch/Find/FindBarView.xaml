@@ -1,0 +1,146 @@
+<UserControl
+    x:Class="cScratch.Find.FindBarView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:icons="using:cScratch.Icons"
+    HorizontalAlignment="Center"
+    VerticalAlignment="Bottom"
+    IsTabStop="False"
+    Visibility="Collapsed">
+
+    <!-- Rises and fades in over the editor; it has no fill of its own, so only the bar itself takes input. -->
+    <Grid
+        x:Name="BarRoot"
+        Margin="{StaticResource ScratchFindBarMargin}"
+        Opacity="0"
+        PreviewKeyDown="OnBarPreviewKeyDown">
+        <Grid.RenderTransform>
+            <CompositeTransform x:Name="BarTransform" />
+        </Grid.RenderTransform>
+
+        <Border
+            x:Name="BarSurface"
+            Height="{StaticResource ScratchFindBarHeight}"
+            Padding="{StaticResource ScratchFindBarPadding}"
+            Background="{ThemeResource AcrylicInAppFillColorDefaultBrush}"
+            BorderBrush="{ThemeResource SurfaceStrokeColorFlyoutBrush}"
+            BorderThickness="{ThemeResource FlyoutBorderThemeThickness}"
+            CornerRadius="{ThemeResource OverlayCornerRadius}">
+            <StackPanel Orientation="Horizontal" Spacing="{StaticResource ScratchToolbarSpacing}">
+                <TextBox
+                    x:Name="FindBox"
+                    Width="{StaticResource ScratchFindBoxWidth}"
+                    VerticalAlignment="Center"
+                    AutomationProperties.Name="Find"
+                    IsSpellCheckEnabled="False"
+                    IsTextPredictionEnabled="False"
+                    PlaceholderText="Find"
+                    Text="{x:Bind ViewModel.Query, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, FallbackValue=''}" />
+
+                <!-- Counter and regex error share one slot, so the bar does not jump when an error appears. -->
+                <Grid
+                    MinWidth="{StaticResource ScratchFindCounterMinWidth}"
+                    MaxWidth="{StaticResource ScratchFindCounterMaxWidth}"
+                    Padding="{StaticResource ScratchFindCounterPadding}"
+                    VerticalAlignment="Center">
+                    <TextBlock
+                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                        MaxLines="1"
+                        Style="{StaticResource CaptionTextBlockStyle}"
+                        Text="{x:Bind ViewModel.CounterText, Mode=OneWay, FallbackValue=''}"
+                        TextTrimming="CharacterEllipsis"
+                        Visibility="{x:Bind ViewModel.IsCounterVisible, Mode=OneWay}" />
+                    <TextBlock
+                        Foreground="{ThemeResource SystemFillColorCriticalBrush}"
+                        MaxLines="1"
+                        Style="{StaticResource CaptionTextBlockStyle}"
+                        Text="{x:Bind ViewModel.ErrorText, Mode=OneWay, FallbackValue=''}"
+                        TextTrimming="CharacterEllipsis"
+                        ToolTipService.ToolTip="{x:Bind ViewModel.ErrorText, Mode=OneWay}"
+                        Visibility="{x:Bind ViewModel.HasError, Mode=OneWay}" />
+                </Grid>
+
+                <Button
+                    Width="{StaticResource ScratchToolbarButtonSize}"
+                    Height="{StaticResource ScratchToolbarButtonSize}"
+                    Padding="0"
+                    VerticalAlignment="Center"
+                    AutomationProperties.Name="Previous match"
+                    Command="{x:Bind ViewModel.PreviousCommand}"
+                    CornerRadius="{ThemeResource ControlCornerRadius}"
+                    Style="{StaticResource SubtleButtonStyle}"
+                    ToolTipService.ToolTip="Previous match (Shift+Enter)">
+                    <FontIcon Glyph="{x:Bind icons:ShellIconGlyphs.FindPrevious}" Style="{StaticResource ScratchShellIconStyle}" />
+                </Button>
+
+                <Button
+                    Width="{StaticResource ScratchToolbarButtonSize}"
+                    Height="{StaticResource ScratchToolbarButtonSize}"
+                    Padding="0"
+                    VerticalAlignment="Center"
+                    AutomationProperties.Name="Next match"
+                    Command="{x:Bind ViewModel.NextCommand}"
+                    CornerRadius="{ThemeResource ControlCornerRadius}"
+                    Style="{StaticResource SubtleButtonStyle}"
+                    ToolTipService.ToolTip="Next match (Enter)">
+                    <FontIcon Glyph="{x:Bind icons:ShellIconGlyphs.FindNext}" Style="{StaticResource ScratchShellIconStyle}" />
+                </Button>
+
+                <ToggleButton
+                    Width="{StaticResource ScratchToolbarButtonSize}"
+                    Height="{StaticResource ScratchToolbarButtonSize}"
+                    Padding="0"
+                    VerticalAlignment="Center"
+                    AutomationProperties.Name="Match case"
+                    CornerRadius="{ThemeResource ControlCornerRadius}"
+                    IsChecked="{x:Bind ViewModel.MatchCase, Mode=TwoWay}"
+                    Style="{StaticResource ScratchToolbarToggleButtonStyle}"
+                    ToolTipService.ToolTip="Match case">
+                    <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" Text="Aa" />
+                </ToggleButton>
+
+                <ToggleButton
+                    Width="{StaticResource ScratchToolbarButtonSize}"
+                    Height="{StaticResource ScratchToolbarButtonSize}"
+                    Padding="0"
+                    VerticalAlignment="Center"
+                    AutomationProperties.Name="Whole word"
+                    CornerRadius="{ThemeResource ControlCornerRadius}"
+                    IsChecked="{x:Bind ViewModel.WholeWord, Mode=TwoWay}"
+                    Style="{StaticResource ScratchToolbarToggleButtonStyle}"
+                    ToolTipService.ToolTip="Whole word">
+                    <TextBlock
+                        Style="{StaticResource BodyStrongTextBlockStyle}"
+                        Text="ab"
+                        TextDecorations="Underline" />
+                </ToggleButton>
+
+                <ToggleButton
+                    Width="{StaticResource ScratchToolbarButtonSize}"
+                    Height="{StaticResource ScratchToolbarButtonSize}"
+                    Padding="0"
+                    VerticalAlignment="Center"
+                    AutomationProperties.Name="Regular expression"
+                    CornerRadius="{ThemeResource ControlCornerRadius}"
+                    IsChecked="{x:Bind ViewModel.UseRegex, Mode=TwoWay}"
+                    Style="{StaticResource ScratchToolbarToggleButtonStyle}"
+                    ToolTipService.ToolTip="Regular expression">
+                    <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" Text=".*" />
+                </ToggleButton>
+
+                <Button
+                    Width="{StaticResource ScratchToolbarButtonSize}"
+                    Height="{StaticResource ScratchToolbarButtonSize}"
+                    Padding="0"
+                    VerticalAlignment="Center"
+                    AutomationProperties.Name="Close find"
+                    Command="{x:Bind ViewModel.CloseCommand}"
+                    CornerRadius="{ThemeResource ControlCornerRadius}"
+                    Style="{StaticResource SubtleButtonStyle}"
+                    ToolTipService.ToolTip="Close (Esc)">
+                    <FontIcon Glyph="{x:Bind icons:ShellIconGlyphs.CloseFind}" Style="{StaticResource ScratchShellIconStyle}" />
+                </Button>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

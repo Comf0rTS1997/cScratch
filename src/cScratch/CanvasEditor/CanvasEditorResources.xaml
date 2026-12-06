@@ -1,0 +1,44 @@
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- Side of the invisible input TextBox; it stays above zero so Windows still treats it as a text target for the IME window. -->
+    <x:Double x:Key="CanvasEditorInputSinkSize">1</x:Double>
+
+    <!-- Selection text and invisible-character colours for each theme. -->
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Light">
+            <SolidColorBrush x:Key="CanvasEditorSelectionTextBrush" Color="{ThemeResource TextFillColorPrimary}" />
+            <SolidColorBrush x:Key="CanvasEditorInvisibleSpaceBrush" Color="#A3A9BA" />
+            <SolidColorBrush x:Key="CanvasEditorInvisibleUnusualBrush" Color="#D9730D" />
+            <SolidColorBrush x:Key="CanvasEditorInvisibleCharBrush" Color="#C4143C" />
+            <SolidColorBrush x:Key="CanvasEditorInvisibleCharBoxBrush" Color="#33C4143C" />
+        </ResourceDictionary>
+
+        <ResourceDictionary x:Key="Dark">
+            <SolidColorBrush x:Key="CanvasEditorSelectionTextBrush" Color="{ThemeResource TextFillColorPrimary}" />
+            <SolidColorBrush x:Key="CanvasEditorInvisibleSpaceBrush" Color="#6A7086" />
+            <SolidColorBrush x:Key="CanvasEditorInvisibleUnusualBrush" Color="#FFB24C" />
+            <SolidColorBrush x:Key="CanvasEditorInvisibleCharBrush" Color="#FF4C7C" />
+            <SolidColorBrush x:Key="CanvasEditorInvisibleCharBoxBrush" Color="#44FF4C7C" />
+        </ResourceDictionary>
+
+        <!-- Default mirrors Dark because WinUI resolves the dark theme through it. -->
+        <ResourceDictionary x:Key="Default">
+            <SolidColorBrush x:Key="CanvasEditorSelectionTextBrush" Color="{ThemeResource TextFillColorPrimary}" />
+            <SolidColorBrush x:Key="CanvasEditorInvisibleSpaceBrush" Color="#6A7086" />
+            <SolidColorBrush x:Key="CanvasEditorInvisibleUnusualBrush" Color="#FFB24C" />
+            <SolidColorBrush x:Key="CanvasEditorInvisibleCharBrush" Color="#FF4C7C" />
+            <SolidColorBrush x:Key="CanvasEditorInvisibleCharBoxBrush" Color="#44FF4C7C" />
+        </ResourceDictionary>
+
+        <!-- System colours keep the marks readable on any high contrast theme; the box stays an outline because a fill would hide the text. -->
+        <ResourceDictionary x:Key="HighContrast">
+            <SolidColorBrush x:Key="CanvasEditorSelectionTextBrush" Color="{ThemeResource SystemColorHighlightTextColor}" />
+            <SolidColorBrush x:Key="CanvasEditorInvisibleSpaceBrush" Color="{ThemeResource SystemColorGrayTextColor}" />
+            <SolidColorBrush x:Key="CanvasEditorInvisibleUnusualBrush" Color="{ThemeResource SystemColorHotlightColor}" />
+            <SolidColorBrush x:Key="CanvasEditorInvisibleCharBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+            <SolidColorBrush x:Key="CanvasEditorInvisibleCharBoxBrush" Color="Transparent" />
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+</ResourceDictionary>
