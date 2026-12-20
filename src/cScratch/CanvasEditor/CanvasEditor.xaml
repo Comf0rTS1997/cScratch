@@ -56,9 +56,12 @@
                 SelectionFlyout="{x:Null}" />
         </Canvas>
 
+        <!-- Stock WinUI scroll bars. Outside a ScrollViewer nothing sets IndicatorMode, and its default None keeps the thumb and track transparent and ignores the pointer, so the bars ask for the mouse indicator themselves. -->
         <ScrollBar
             x:Name="VerticalBar"
             HorizontalAlignment="Right"
+            AutomationProperties.Name="Scroll text vertically"
+            IndicatorMode="MouseIndicator"
             IsTabStop="False"
             Orientation="Vertical"
             ValueChanged="OnVerticalBarValueChanged"
@@ -67,6 +70,8 @@
         <ScrollBar
             x:Name="HorizontalBar"
             VerticalAlignment="Bottom"
+            AutomationProperties.Name="Scroll text horizontally"
+            IndicatorMode="MouseIndicator"
             IsTabStop="False"
             Orientation="Horizontal"
             ValueChanged="OnHorizontalBarValueChanged"
